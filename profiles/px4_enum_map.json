@@ -1,0 +1,3781 @@
+{
+  "COM_RC_IN_MODE": {
+    "value_kind": "enum",
+    "description_cn": "选择手动控制输入来源：传统遥控器 RC，或通过 MAVLink MANUAL_CONTROL 消息进入的手柄/地面站输入。",
+    "description_en": "Manual control input source configuration.",
+    "values": {
+      "0": {
+        "label_cn": "仅 RC 遥控器",
+        "label_en": "RC only",
+        "description_cn": "只接受传统遥控器输入，需要有效的 RC 校准。",
+        "description_en": "RC only",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "仅 MAVLink 手柄",
+        "label_en": "MAVLink only",
+        "description_cn": "只接受 MAVLink 手柄/地面站输入，RC 及相关检查会被禁用。",
+        "description_en": "MAVLink only",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "RC 或 MAVLink，自动回退",
+        "label_en": "RC or MAVLink with fallback",
+        "description_cn": "RC 和 MAVLink 都可作为输入，当前输入失效后可回退到另一个有效输入。",
+        "description_en": "RC or MAVLink with fallback",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "RC 或 MAVLink，保持先到输入",
+        "label_en": "RC or MAVLink keep first",
+        "description_cn": "RC 和 MAVLink 都可作为输入，优先保持第一个有效输入源。",
+        "description_en": "RC or MAVLink keep first",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "禁用手动控制",
+        "label_en": "Disable manual control",
+        "description_cn": "禁用手动杆量输入。测试前必须确认任务流程允许这样配置。",
+        "description_en": "Disable manual control",
+        "risk_level": "caution"
+      },
+      "5": {
+        "label_cn": "优先级：RC > MAVLink1 > MAVLink2",
+        "label_en": "Prio: RC > MAVL 1 > MAVL 2",
+        "description_cn": "多个输入源同时有效时，按 RC、MAVLink1、MAVLink2 的顺序选择。",
+        "description_en": "Prio: RC > MAVL 1 > MAVL 2",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "优先级：MAVLink1 > MAVLink2 > RC",
+        "label_en": "Prio: MAVL 1 > MAVL 2 > RC",
+        "description_cn": "多个输入源同时有效时，按 MAVLink1、MAVLink2、RC 的顺序选择。",
+        "description_en": "Prio: MAVL 1 > MAVL 2 > RC",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "优先级：RC > MAVLink2 > MAVLink1",
+        "label_en": "Prio: RC > MAVL 2 > MAVL 1",
+        "description_cn": "多个输入源同时有效时，按 RC、MAVLink2、MAVLink1 的顺序选择。",
+        "description_en": "Prio: RC > MAVL 2 > MAVL 1",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "优先级：MAVLink2 > MAVLink1 > RC",
+        "label_en": "Prio: MAVL 2 > MAVL 1 > RC",
+        "description_cn": "多个输入源同时有效时，按 MAVLink2、MAVLink1、RC 的顺序选择。",
+        "description_en": "Prio: MAVL 2 > MAVL 1 > RC",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "NAV_RCL_ACT": {
+    "value_kind": "enum",
+    "description_cn": "手动控制/遥控输入失联后的保护动作，失联超时由 COM_RC_LOSS_T 控制。",
+    "description_en": "Manual control loss failsafe mode.",
+    "values": {
+      "1": {
+        "label_cn": "悬停/保持",
+        "label_en": "Hold mode",
+        "description_cn": "进入 Hold 模式，当前位置附近保持。",
+        "description_en": "Hold mode",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "返航",
+        "label_en": "Return mode",
+        "description_cn": "进入 Return 模式，按返航参数执行。",
+        "description_en": "Return mode",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "降落",
+        "label_en": "Land mode",
+        "description_cn": "进入 Land 模式，就地降落。",
+        "description_en": "Land mode",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "终止飞行",
+        "label_en": "Terminate",
+        "description_cn": "触发飞行终止，风险极高。",
+        "description_en": "Terminate",
+        "risk_level": "danger"
+      },
+      "6": {
+        "label_cn": "上锁/停机",
+        "label_en": "Disarm",
+        "description_cn": "执行上锁动作，必须谨慎确认。",
+        "description_en": "Disarm",
+        "risk_level": "danger"
+      }
+    }
+  },
+  "NAV_DLL_ACT": {
+    "value_kind": "enum",
+    "description_cn": "地面站链路失联后的保护动作，失联超时由 COM_DL_LOSS_T 控制。",
+    "description_en": "GCS connection loss failsafe mode.",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "不因地面站链路失联触发保护动作。",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "悬停/保持",
+        "label_en": "Hold mode",
+        "description_cn": "进入 Hold 模式。",
+        "description_en": "Hold mode",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "返航",
+        "label_en": "Return mode",
+        "description_cn": "进入 Return 模式。",
+        "description_en": "Return mode",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "降落",
+        "label_en": "Land mode",
+        "description_cn": "进入 Land 模式。",
+        "description_en": "Land mode",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "终止飞行",
+        "label_en": "Terminate",
+        "description_cn": "触发飞行终止，风险极高。",
+        "description_en": "Terminate",
+        "risk_level": "danger"
+      },
+      "6": {
+        "label_cn": "上锁/停机",
+        "label_en": "Disarm",
+        "description_cn": "执行上锁动作，必须谨慎确认。",
+        "description_en": "Disarm",
+        "risk_level": "danger"
+      }
+    }
+  },
+  "GF_ACTION": {
+    "value_kind": "enum",
+    "description_cn": "电子围栏触发后的动作。注意：终止飞行会直接杀死飞行器。",
+    "description_en": "Geofence violation action.",
+    "values": {
+      "0": {
+        "label_cn": "无动作",
+        "label_en": "None",
+        "description_cn": "触发围栏后不执行动作。",
+        "description_en": "None",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "警告",
+        "label_en": "Warning",
+        "description_cn": "只告警，不改变飞行模式。",
+        "description_en": "Warning",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "悬停/保持",
+        "label_en": "Hold mode",
+        "description_cn": "进入 Hold 模式。",
+        "description_en": "Hold mode",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "返航",
+        "label_en": "Return mode",
+        "description_cn": "进入 Return 模式。",
+        "description_en": "Return mode",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "终止飞行",
+        "label_en": "Terminate",
+        "description_cn": "触发飞行终止，风险极高。",
+        "description_en": "Terminate",
+        "risk_level": "danger"
+      },
+      "5": {
+        "label_cn": "降落",
+        "label_en": "Land mode",
+        "description_cn": "进入 Land 模式。",
+        "description_en": "Land mode",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "SDLOG_MODE": {
+    "value_kind": "enum",
+    "description_cn": "控制 SD 卡日志何时开始和停止。",
+    "description_en": "Logging mode.",
+    "values": {
+      "0": {
+        "label_cn": "解锁后开始，锁定后停止",
+        "label_en": "when armed until disarm",
+        "description_cn": "默认模式，飞行日志从解锁开始到锁定结束。",
+        "description_en": "when armed until disarm (default)",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "开机后开始，锁定后停止",
+        "label_en": "from boot until disarm",
+        "description_cn": "系统启动后即开始记录，到锁定后停止。",
+        "description_en": "from boot until disarm",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "开机到关机全程记录",
+        "label_en": "from boot until shutdown",
+        "description_cn": "从启动到关闭一直记录，日志更大。",
+        "description_en": "from boot until shutdown",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "AUX1 输入大于 30% 时记录",
+        "label_en": "while manual input AUX1 >30%",
+        "description_cn": "由手动输入 AUX1 控制记录。",
+        "description_en": "while manual input AUX1 >30%",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "首次解锁后到关机",
+        "label_en": "from 1st armed until shutdown",
+        "description_cn": "第一次解锁后持续记录到系统关闭。",
+        "description_en": "from 1st armed until shutdown",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "SDLOG_PROFILE": {
+    "value_kind": "bitmask",
+    "description_cn": "日志内容配置是按位组合值。启用更多位会增加日志带宽和文件大小。",
+    "description_en": "Logging topic profile bitmask.",
+    "values": {
+      "0": {
+        "label_cn": "默认日志集",
+        "label_en": "Default set",
+        "description_cn": "用于通用日志分析。",
+        "description_en": "Default set (general log analysis)",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "估计器回放",
+        "label_en": "Estimator replay (EKF2)",
+        "description_cn": "用于 EKF2 回放分析。",
+        "description_en": "Estimator replay (EKF2)",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "热校准",
+        "label_en": "Thermal calibration",
+        "description_cn": "用于热校准数据记录。",
+        "description_en": "Thermal calibration",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "系统辨识",
+        "label_en": "System identification",
+        "description_cn": "用于系统辨识测试。",
+        "description_en": "System identification",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "高频日志",
+        "label_en": "High rate",
+        "description_cn": "记录更高频率数据，文件会明显变大。",
+        "description_en": "High rate",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "调试",
+        "label_en": "Debug",
+        "description_cn": "记录调试相关主题。",
+        "description_en": "Debug",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "传感器对比",
+        "label_en": "Sensor comparison",
+        "description_cn": "用于传感器数据对比。",
+        "description_en": "Sensor comparison",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "视觉与避障",
+        "label_en": "Computer Vision and Avoidance",
+        "description_cn": "记录视觉/避障相关主题。",
+        "description_en": "Computer Vision and Avoidance",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "陀螺 FIFO 高频原始数据",
+        "label_en": "Raw FIFO high-rate IMU (Gyro)",
+        "description_cn": "高频原始陀螺数据，数据量很大。",
+        "description_en": "Raw FIFO high-rate IMU (Gyro)",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "加速度计 FIFO 高频原始数据",
+        "label_en": "Raw FIFO high-rate IMU (Accel)",
+        "description_cn": "高频原始加速度数据，数据量很大。",
+        "description_en": "Raw FIFO high-rate IMU (Accel)",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "MAVLink tunnel 消息",
+        "label_en": "Mavlink tunnel message logging",
+        "description_cn": "记录 MAVLink tunnel 消息。",
+        "description_en": "Mavlink tunnel message logging",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "高频传感器",
+        "label_en": "High rate sensors",
+        "description_cn": "记录高频传感器主题。",
+        "description_en": "High rate sensors",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_LOW_BAT_ACT": {
+    "value_kind": "enum",
+    "description_cn": "电池达到严重低电量或紧急电量后的保护动作。",
+    "description_en": "Battery failsafe mode.",
+    "values": {
+      "0": {
+        "label_cn": "仅警告",
+        "label_en": "Warning",
+        "description_cn": "只发出低电量警告。",
+        "description_en": "Warning",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "降落",
+        "label_en": "Land mode",
+        "description_cn": "达到严重低电量后降落。",
+        "description_en": "Land mode",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "严重低电量返航，紧急电量降落",
+        "label_en": "Return at critical, land at emergency",
+        "description_cn": "严重低电量触发返航，紧急低电量触发降落。",
+        "description_en": "Return at critical level, land at emergency level",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "MPC_POS_MODE": {
+    "value_kind": "enum",
+    "description_cn": "位置/高度模式下的杆量响应方式。",
+    "description_en": "Position/Altitude mode variant.",
+    "values": {
+      "0": {
+        "label_cn": "直接速度控制",
+        "label_en": "Direct velocity",
+        "description_cn": "杆量直接映射到速度设定值。",
+        "description_en": "Direct velocity",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "基于加速度",
+        "label_en": "Acceleration based",
+        "description_cn": "杆量映射到加速度，并带有虚拟刹车阻尼。",
+        "description_en": "Acceleration based",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "MPC_YAW_MODE": {
+    "value_kind": "enum",
+    "description_cn": "自动模式中的机头朝向行为。",
+    "description_en": "Heading behavior in autonomous modes.",
+    "values": {
+      "0": {
+        "label_cn": "朝向航点",
+        "label_en": "towards waypoint",
+        "description_cn": "机头朝向下一个航点。",
+        "description_en": "towards waypoint",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "朝向返航点",
+        "label_en": "towards home",
+        "description_cn": "机头朝向 Home。",
+        "description_en": "towards home",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "背向返航点",
+        "label_en": "away from home",
+        "description_cn": "机头背向 Home。",
+        "description_en": "away from home",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "沿轨迹方向",
+        "label_en": "along trajectory",
+        "description_cn": "机头沿飞行轨迹方向。",
+        "description_en": "along trajectory",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "朝向航点，先转机头",
+        "label_en": "towards waypoint (yaw first)",
+        "description_cn": "先转向航点方向，再继续执行。",
+        "description_en": "towards waypoint (yaw first)",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "固定航向",
+        "label_en": "yaw fixed",
+        "description_cn": "保持固定航向。",
+        "description_en": "yaw fixed",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "PWM_MAIN_FUNC1": {
+    "value_kind": "enum",
+    "description_cn": "MAIN1 ????????????????????",
+    "description_en": "SIM Channel 1 Output Function",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Constant Min",
+        "label_en": "Constant Min",
+        "description_cn": "Constant Min",
+        "description_en": "Constant Min",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Constant Max",
+        "label_en": "Constant Max",
+        "description_cn": "Constant Max",
+        "description_en": "Constant Max",
+        "risk_level": "normal"
+      },
+      "101": {
+        "label_cn": "Motor 1",
+        "label_en": "Motor 1",
+        "description_cn": "Motor 1",
+        "description_en": "Motor 1",
+        "risk_level": "normal"
+      },
+      "102": {
+        "label_cn": "Motor 2",
+        "label_en": "Motor 2",
+        "description_cn": "Motor 2",
+        "description_en": "Motor 2",
+        "risk_level": "normal"
+      },
+      "103": {
+        "label_cn": "Motor 3",
+        "label_en": "Motor 3",
+        "description_cn": "Motor 3",
+        "description_en": "Motor 3",
+        "risk_level": "normal"
+      },
+      "104": {
+        "label_cn": "Motor 4",
+        "label_en": "Motor 4",
+        "description_cn": "Motor 4",
+        "description_en": "Motor 4",
+        "risk_level": "normal"
+      },
+      "105": {
+        "label_cn": "Motor 5",
+        "label_en": "Motor 5",
+        "description_cn": "Motor 5",
+        "description_en": "Motor 5",
+        "risk_level": "normal"
+      },
+      "106": {
+        "label_cn": "Motor 6",
+        "label_en": "Motor 6",
+        "description_cn": "Motor 6",
+        "description_en": "Motor 6",
+        "risk_level": "normal"
+      },
+      "107": {
+        "label_cn": "Motor 7",
+        "label_en": "Motor 7",
+        "description_cn": "Motor 7",
+        "description_en": "Motor 7",
+        "risk_level": "normal"
+      },
+      "108": {
+        "label_cn": "Motor 8",
+        "label_en": "Motor 8",
+        "description_cn": "Motor 8",
+        "description_en": "Motor 8",
+        "risk_level": "normal"
+      },
+      "109": {
+        "label_cn": "Motor 9",
+        "label_en": "Motor 9",
+        "description_cn": "Motor 9",
+        "description_en": "Motor 9",
+        "risk_level": "normal"
+      },
+      "110": {
+        "label_cn": "Motor 10",
+        "label_en": "Motor 10",
+        "description_cn": "Motor 10",
+        "description_en": "Motor 10",
+        "risk_level": "normal"
+      },
+      "111": {
+        "label_cn": "Motor 11",
+        "label_en": "Motor 11",
+        "description_cn": "Motor 11",
+        "description_en": "Motor 11",
+        "risk_level": "normal"
+      },
+      "112": {
+        "label_cn": "Motor 12",
+        "label_en": "Motor 12",
+        "description_cn": "Motor 12",
+        "description_en": "Motor 12",
+        "risk_level": "normal"
+      },
+      "201": {
+        "label_cn": "Servo 1",
+        "label_en": "Servo 1",
+        "description_cn": "Servo 1",
+        "description_en": "Servo 1",
+        "risk_level": "normal"
+      },
+      "202": {
+        "label_cn": "Servo 2",
+        "label_en": "Servo 2",
+        "description_cn": "Servo 2",
+        "description_en": "Servo 2",
+        "risk_level": "normal"
+      },
+      "203": {
+        "label_cn": "Servo 3",
+        "label_en": "Servo 3",
+        "description_cn": "Servo 3",
+        "description_en": "Servo 3",
+        "risk_level": "normal"
+      },
+      "204": {
+        "label_cn": "Servo 4",
+        "label_en": "Servo 4",
+        "description_cn": "Servo 4",
+        "description_en": "Servo 4",
+        "risk_level": "normal"
+      },
+      "205": {
+        "label_cn": "Servo 5",
+        "label_en": "Servo 5",
+        "description_cn": "Servo 5",
+        "description_en": "Servo 5",
+        "risk_level": "normal"
+      },
+      "206": {
+        "label_cn": "Servo 6",
+        "label_en": "Servo 6",
+        "description_cn": "Servo 6",
+        "description_en": "Servo 6",
+        "risk_level": "normal"
+      },
+      "207": {
+        "label_cn": "Servo 7",
+        "label_en": "Servo 7",
+        "description_cn": "Servo 7",
+        "description_en": "Servo 7",
+        "risk_level": "normal"
+      },
+      "208": {
+        "label_cn": "Servo 8",
+        "label_en": "Servo 8",
+        "description_cn": "Servo 8",
+        "description_en": "Servo 8",
+        "risk_level": "normal"
+      },
+      "301": {
+        "label_cn": "Peripheral via Actuator Set 1",
+        "label_en": "Peripheral via Actuator Set 1",
+        "description_cn": "Peripheral via Actuator Set 1",
+        "description_en": "Peripheral via Actuator Set 1",
+        "risk_level": "normal"
+      },
+      "302": {
+        "label_cn": "Peripheral via Actuator Set 2",
+        "label_en": "Peripheral via Actuator Set 2",
+        "description_cn": "Peripheral via Actuator Set 2",
+        "description_en": "Peripheral via Actuator Set 2",
+        "risk_level": "normal"
+      },
+      "303": {
+        "label_cn": "Peripheral via Actuator Set 3",
+        "label_en": "Peripheral via Actuator Set 3",
+        "description_cn": "Peripheral via Actuator Set 3",
+        "description_en": "Peripheral via Actuator Set 3",
+        "risk_level": "normal"
+      },
+      "304": {
+        "label_cn": "Peripheral via Actuator Set 4",
+        "label_en": "Peripheral via Actuator Set 4",
+        "description_cn": "Peripheral via Actuator Set 4",
+        "description_en": "Peripheral via Actuator Set 4",
+        "risk_level": "normal"
+      },
+      "305": {
+        "label_cn": "Peripheral via Actuator Set 5",
+        "label_en": "Peripheral via Actuator Set 5",
+        "description_cn": "Peripheral via Actuator Set 5",
+        "description_en": "Peripheral via Actuator Set 5",
+        "risk_level": "normal"
+      },
+      "306": {
+        "label_cn": "Peripheral via Actuator Set 6",
+        "label_en": "Peripheral via Actuator Set 6",
+        "description_cn": "Peripheral via Actuator Set 6",
+        "description_en": "Peripheral via Actuator Set 6",
+        "risk_level": "normal"
+      },
+      "400": {
+        "label_cn": "Landing Gear",
+        "label_en": "Landing Gear",
+        "description_cn": "Landing Gear",
+        "description_en": "Landing Gear",
+        "risk_level": "normal"
+      },
+      "401": {
+        "label_cn": "Parachute",
+        "label_en": "Parachute",
+        "description_cn": "Parachute",
+        "description_en": "Parachute",
+        "risk_level": "normal"
+      },
+      "402": {
+        "label_cn": "RC Roll",
+        "label_en": "RC Roll",
+        "description_cn": "RC Roll",
+        "description_en": "RC Roll",
+        "risk_level": "normal"
+      },
+      "403": {
+        "label_cn": "RC Pitch",
+        "label_en": "RC Pitch",
+        "description_cn": "RC Pitch",
+        "description_en": "RC Pitch",
+        "risk_level": "normal"
+      },
+      "404": {
+        "label_cn": "RC Throttle",
+        "label_en": "RC Throttle",
+        "description_cn": "RC Throttle",
+        "description_en": "RC Throttle",
+        "risk_level": "normal"
+      },
+      "405": {
+        "label_cn": "RC Yaw",
+        "label_en": "RC Yaw",
+        "description_cn": "RC Yaw",
+        "description_en": "RC Yaw",
+        "risk_level": "normal"
+      },
+      "406": {
+        "label_cn": "RC Flaps",
+        "label_en": "RC Flaps",
+        "description_cn": "RC Flaps",
+        "description_en": "RC Flaps",
+        "risk_level": "normal"
+      },
+      "407": {
+        "label_cn": "RC AUX 1",
+        "label_en": "RC AUX 1",
+        "description_cn": "RC AUX 1",
+        "description_en": "RC AUX 1",
+        "risk_level": "normal"
+      },
+      "408": {
+        "label_cn": "RC AUX 2",
+        "label_en": "RC AUX 2",
+        "description_cn": "RC AUX 2",
+        "description_en": "RC AUX 2",
+        "risk_level": "normal"
+      },
+      "409": {
+        "label_cn": "RC AUX 3",
+        "label_en": "RC AUX 3",
+        "description_cn": "RC AUX 3",
+        "description_en": "RC AUX 3",
+        "risk_level": "normal"
+      },
+      "410": {
+        "label_cn": "RC AUX 4",
+        "label_en": "RC AUX 4",
+        "description_cn": "RC AUX 4",
+        "description_en": "RC AUX 4",
+        "risk_level": "normal"
+      },
+      "411": {
+        "label_cn": "RC AUX 5",
+        "label_en": "RC AUX 5",
+        "description_cn": "RC AUX 5",
+        "description_en": "RC AUX 5",
+        "risk_level": "normal"
+      },
+      "412": {
+        "label_cn": "RC AUX 6",
+        "label_en": "RC AUX 6",
+        "description_cn": "RC AUX 6",
+        "description_en": "RC AUX 6",
+        "risk_level": "normal"
+      },
+      "420": {
+        "label_cn": "Gimbal Roll",
+        "label_en": "Gimbal Roll",
+        "description_cn": "Gimbal Roll",
+        "description_en": "Gimbal Roll",
+        "risk_level": "normal"
+      },
+      "421": {
+        "label_cn": "Gimbal Pitch",
+        "label_en": "Gimbal Pitch",
+        "description_cn": "Gimbal Pitch",
+        "description_en": "Gimbal Pitch",
+        "risk_level": "normal"
+      },
+      "422": {
+        "label_cn": "Gimbal Yaw",
+        "label_en": "Gimbal Yaw",
+        "description_cn": "Gimbal Yaw",
+        "description_en": "Gimbal Yaw",
+        "risk_level": "normal"
+      },
+      "430": {
+        "label_cn": "Gripper",
+        "label_en": "Gripper",
+        "description_cn": "Gripper",
+        "description_en": "Gripper",
+        "risk_level": "normal"
+      },
+      "440": {
+        "label_cn": "Landing Gear Wheel",
+        "label_en": "Landing Gear Wheel",
+        "description_cn": "Landing Gear Wheel",
+        "description_en": "Landing Gear Wheel",
+        "risk_level": "normal"
+      },
+      "450": {
+        "label_cn": "IC Engine Ignition",
+        "label_en": "IC Engine Ignition",
+        "description_cn": "IC Engine Ignition",
+        "description_en": "IC Engine Ignition",
+        "risk_level": "normal"
+      },
+      "451": {
+        "label_cn": "IC Engine Throttle",
+        "label_en": "IC Engine Throttle",
+        "description_cn": "IC Engine Throttle",
+        "description_en": "IC Engine Throttle",
+        "risk_level": "normal"
+      },
+      "452": {
+        "label_cn": "IC Engine Choke",
+        "label_en": "IC Engine Choke",
+        "description_cn": "IC Engine Choke",
+        "description_en": "IC Engine Choke",
+        "risk_level": "normal"
+      },
+      "453": {
+        "label_cn": "IC Engine Starter",
+        "label_en": "IC Engine Starter",
+        "description_cn": "IC Engine Starter",
+        "description_en": "IC Engine Starter",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "PWM_MAIN_FUNC2": {
+    "value_kind": "enum",
+    "description_cn": "MAIN2 ????????????????????",
+    "description_en": "SIM Channel 2 Output Function",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Constant Min",
+        "label_en": "Constant Min",
+        "description_cn": "Constant Min",
+        "description_en": "Constant Min",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Constant Max",
+        "label_en": "Constant Max",
+        "description_cn": "Constant Max",
+        "description_en": "Constant Max",
+        "risk_level": "normal"
+      },
+      "101": {
+        "label_cn": "Motor 1",
+        "label_en": "Motor 1",
+        "description_cn": "Motor 1",
+        "description_en": "Motor 1",
+        "risk_level": "normal"
+      },
+      "102": {
+        "label_cn": "Motor 2",
+        "label_en": "Motor 2",
+        "description_cn": "Motor 2",
+        "description_en": "Motor 2",
+        "risk_level": "normal"
+      },
+      "103": {
+        "label_cn": "Motor 3",
+        "label_en": "Motor 3",
+        "description_cn": "Motor 3",
+        "description_en": "Motor 3",
+        "risk_level": "normal"
+      },
+      "104": {
+        "label_cn": "Motor 4",
+        "label_en": "Motor 4",
+        "description_cn": "Motor 4",
+        "description_en": "Motor 4",
+        "risk_level": "normal"
+      },
+      "105": {
+        "label_cn": "Motor 5",
+        "label_en": "Motor 5",
+        "description_cn": "Motor 5",
+        "description_en": "Motor 5",
+        "risk_level": "normal"
+      },
+      "106": {
+        "label_cn": "Motor 6",
+        "label_en": "Motor 6",
+        "description_cn": "Motor 6",
+        "description_en": "Motor 6",
+        "risk_level": "normal"
+      },
+      "107": {
+        "label_cn": "Motor 7",
+        "label_en": "Motor 7",
+        "description_cn": "Motor 7",
+        "description_en": "Motor 7",
+        "risk_level": "normal"
+      },
+      "108": {
+        "label_cn": "Motor 8",
+        "label_en": "Motor 8",
+        "description_cn": "Motor 8",
+        "description_en": "Motor 8",
+        "risk_level": "normal"
+      },
+      "109": {
+        "label_cn": "Motor 9",
+        "label_en": "Motor 9",
+        "description_cn": "Motor 9",
+        "description_en": "Motor 9",
+        "risk_level": "normal"
+      },
+      "110": {
+        "label_cn": "Motor 10",
+        "label_en": "Motor 10",
+        "description_cn": "Motor 10",
+        "description_en": "Motor 10",
+        "risk_level": "normal"
+      },
+      "111": {
+        "label_cn": "Motor 11",
+        "label_en": "Motor 11",
+        "description_cn": "Motor 11",
+        "description_en": "Motor 11",
+        "risk_level": "normal"
+      },
+      "112": {
+        "label_cn": "Motor 12",
+        "label_en": "Motor 12",
+        "description_cn": "Motor 12",
+        "description_en": "Motor 12",
+        "risk_level": "normal"
+      },
+      "201": {
+        "label_cn": "Servo 1",
+        "label_en": "Servo 1",
+        "description_cn": "Servo 1",
+        "description_en": "Servo 1",
+        "risk_level": "normal"
+      },
+      "202": {
+        "label_cn": "Servo 2",
+        "label_en": "Servo 2",
+        "description_cn": "Servo 2",
+        "description_en": "Servo 2",
+        "risk_level": "normal"
+      },
+      "203": {
+        "label_cn": "Servo 3",
+        "label_en": "Servo 3",
+        "description_cn": "Servo 3",
+        "description_en": "Servo 3",
+        "risk_level": "normal"
+      },
+      "204": {
+        "label_cn": "Servo 4",
+        "label_en": "Servo 4",
+        "description_cn": "Servo 4",
+        "description_en": "Servo 4",
+        "risk_level": "normal"
+      },
+      "205": {
+        "label_cn": "Servo 5",
+        "label_en": "Servo 5",
+        "description_cn": "Servo 5",
+        "description_en": "Servo 5",
+        "risk_level": "normal"
+      },
+      "206": {
+        "label_cn": "Servo 6",
+        "label_en": "Servo 6",
+        "description_cn": "Servo 6",
+        "description_en": "Servo 6",
+        "risk_level": "normal"
+      },
+      "207": {
+        "label_cn": "Servo 7",
+        "label_en": "Servo 7",
+        "description_cn": "Servo 7",
+        "description_en": "Servo 7",
+        "risk_level": "normal"
+      },
+      "208": {
+        "label_cn": "Servo 8",
+        "label_en": "Servo 8",
+        "description_cn": "Servo 8",
+        "description_en": "Servo 8",
+        "risk_level": "normal"
+      },
+      "301": {
+        "label_cn": "Peripheral via Actuator Set 1",
+        "label_en": "Peripheral via Actuator Set 1",
+        "description_cn": "Peripheral via Actuator Set 1",
+        "description_en": "Peripheral via Actuator Set 1",
+        "risk_level": "normal"
+      },
+      "302": {
+        "label_cn": "Peripheral via Actuator Set 2",
+        "label_en": "Peripheral via Actuator Set 2",
+        "description_cn": "Peripheral via Actuator Set 2",
+        "description_en": "Peripheral via Actuator Set 2",
+        "risk_level": "normal"
+      },
+      "303": {
+        "label_cn": "Peripheral via Actuator Set 3",
+        "label_en": "Peripheral via Actuator Set 3",
+        "description_cn": "Peripheral via Actuator Set 3",
+        "description_en": "Peripheral via Actuator Set 3",
+        "risk_level": "normal"
+      },
+      "304": {
+        "label_cn": "Peripheral via Actuator Set 4",
+        "label_en": "Peripheral via Actuator Set 4",
+        "description_cn": "Peripheral via Actuator Set 4",
+        "description_en": "Peripheral via Actuator Set 4",
+        "risk_level": "normal"
+      },
+      "305": {
+        "label_cn": "Peripheral via Actuator Set 5",
+        "label_en": "Peripheral via Actuator Set 5",
+        "description_cn": "Peripheral via Actuator Set 5",
+        "description_en": "Peripheral via Actuator Set 5",
+        "risk_level": "normal"
+      },
+      "306": {
+        "label_cn": "Peripheral via Actuator Set 6",
+        "label_en": "Peripheral via Actuator Set 6",
+        "description_cn": "Peripheral via Actuator Set 6",
+        "description_en": "Peripheral via Actuator Set 6",
+        "risk_level": "normal"
+      },
+      "400": {
+        "label_cn": "Landing Gear",
+        "label_en": "Landing Gear",
+        "description_cn": "Landing Gear",
+        "description_en": "Landing Gear",
+        "risk_level": "normal"
+      },
+      "401": {
+        "label_cn": "Parachute",
+        "label_en": "Parachute",
+        "description_cn": "Parachute",
+        "description_en": "Parachute",
+        "risk_level": "normal"
+      },
+      "402": {
+        "label_cn": "RC Roll",
+        "label_en": "RC Roll",
+        "description_cn": "RC Roll",
+        "description_en": "RC Roll",
+        "risk_level": "normal"
+      },
+      "403": {
+        "label_cn": "RC Pitch",
+        "label_en": "RC Pitch",
+        "description_cn": "RC Pitch",
+        "description_en": "RC Pitch",
+        "risk_level": "normal"
+      },
+      "404": {
+        "label_cn": "RC Throttle",
+        "label_en": "RC Throttle",
+        "description_cn": "RC Throttle",
+        "description_en": "RC Throttle",
+        "risk_level": "normal"
+      },
+      "405": {
+        "label_cn": "RC Yaw",
+        "label_en": "RC Yaw",
+        "description_cn": "RC Yaw",
+        "description_en": "RC Yaw",
+        "risk_level": "normal"
+      },
+      "406": {
+        "label_cn": "RC Flaps",
+        "label_en": "RC Flaps",
+        "description_cn": "RC Flaps",
+        "description_en": "RC Flaps",
+        "risk_level": "normal"
+      },
+      "407": {
+        "label_cn": "RC AUX 1",
+        "label_en": "RC AUX 1",
+        "description_cn": "RC AUX 1",
+        "description_en": "RC AUX 1",
+        "risk_level": "normal"
+      },
+      "408": {
+        "label_cn": "RC AUX 2",
+        "label_en": "RC AUX 2",
+        "description_cn": "RC AUX 2",
+        "description_en": "RC AUX 2",
+        "risk_level": "normal"
+      },
+      "409": {
+        "label_cn": "RC AUX 3",
+        "label_en": "RC AUX 3",
+        "description_cn": "RC AUX 3",
+        "description_en": "RC AUX 3",
+        "risk_level": "normal"
+      },
+      "410": {
+        "label_cn": "RC AUX 4",
+        "label_en": "RC AUX 4",
+        "description_cn": "RC AUX 4",
+        "description_en": "RC AUX 4",
+        "risk_level": "normal"
+      },
+      "411": {
+        "label_cn": "RC AUX 5",
+        "label_en": "RC AUX 5",
+        "description_cn": "RC AUX 5",
+        "description_en": "RC AUX 5",
+        "risk_level": "normal"
+      },
+      "412": {
+        "label_cn": "RC AUX 6",
+        "label_en": "RC AUX 6",
+        "description_cn": "RC AUX 6",
+        "description_en": "RC AUX 6",
+        "risk_level": "normal"
+      },
+      "420": {
+        "label_cn": "Gimbal Roll",
+        "label_en": "Gimbal Roll",
+        "description_cn": "Gimbal Roll",
+        "description_en": "Gimbal Roll",
+        "risk_level": "normal"
+      },
+      "421": {
+        "label_cn": "Gimbal Pitch",
+        "label_en": "Gimbal Pitch",
+        "description_cn": "Gimbal Pitch",
+        "description_en": "Gimbal Pitch",
+        "risk_level": "normal"
+      },
+      "422": {
+        "label_cn": "Gimbal Yaw",
+        "label_en": "Gimbal Yaw",
+        "description_cn": "Gimbal Yaw",
+        "description_en": "Gimbal Yaw",
+        "risk_level": "normal"
+      },
+      "430": {
+        "label_cn": "Gripper",
+        "label_en": "Gripper",
+        "description_cn": "Gripper",
+        "description_en": "Gripper",
+        "risk_level": "normal"
+      },
+      "440": {
+        "label_cn": "Landing Gear Wheel",
+        "label_en": "Landing Gear Wheel",
+        "description_cn": "Landing Gear Wheel",
+        "description_en": "Landing Gear Wheel",
+        "risk_level": "normal"
+      },
+      "450": {
+        "label_cn": "IC Engine Ignition",
+        "label_en": "IC Engine Ignition",
+        "description_cn": "IC Engine Ignition",
+        "description_en": "IC Engine Ignition",
+        "risk_level": "normal"
+      },
+      "451": {
+        "label_cn": "IC Engine Throttle",
+        "label_en": "IC Engine Throttle",
+        "description_cn": "IC Engine Throttle",
+        "description_en": "IC Engine Throttle",
+        "risk_level": "normal"
+      },
+      "452": {
+        "label_cn": "IC Engine Choke",
+        "label_en": "IC Engine Choke",
+        "description_cn": "IC Engine Choke",
+        "description_en": "IC Engine Choke",
+        "risk_level": "normal"
+      },
+      "453": {
+        "label_cn": "IC Engine Starter",
+        "label_en": "IC Engine Starter",
+        "description_cn": "IC Engine Starter",
+        "description_en": "IC Engine Starter",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "PWM_MAIN_FUNC3": {
+    "value_kind": "enum",
+    "description_cn": "MAIN3 ????????????????????",
+    "description_en": "SIM Channel 3 Output Function",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Constant Min",
+        "label_en": "Constant Min",
+        "description_cn": "Constant Min",
+        "description_en": "Constant Min",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Constant Max",
+        "label_en": "Constant Max",
+        "description_cn": "Constant Max",
+        "description_en": "Constant Max",
+        "risk_level": "normal"
+      },
+      "101": {
+        "label_cn": "Motor 1",
+        "label_en": "Motor 1",
+        "description_cn": "Motor 1",
+        "description_en": "Motor 1",
+        "risk_level": "normal"
+      },
+      "102": {
+        "label_cn": "Motor 2",
+        "label_en": "Motor 2",
+        "description_cn": "Motor 2",
+        "description_en": "Motor 2",
+        "risk_level": "normal"
+      },
+      "103": {
+        "label_cn": "Motor 3",
+        "label_en": "Motor 3",
+        "description_cn": "Motor 3",
+        "description_en": "Motor 3",
+        "risk_level": "normal"
+      },
+      "104": {
+        "label_cn": "Motor 4",
+        "label_en": "Motor 4",
+        "description_cn": "Motor 4",
+        "description_en": "Motor 4",
+        "risk_level": "normal"
+      },
+      "105": {
+        "label_cn": "Motor 5",
+        "label_en": "Motor 5",
+        "description_cn": "Motor 5",
+        "description_en": "Motor 5",
+        "risk_level": "normal"
+      },
+      "106": {
+        "label_cn": "Motor 6",
+        "label_en": "Motor 6",
+        "description_cn": "Motor 6",
+        "description_en": "Motor 6",
+        "risk_level": "normal"
+      },
+      "107": {
+        "label_cn": "Motor 7",
+        "label_en": "Motor 7",
+        "description_cn": "Motor 7",
+        "description_en": "Motor 7",
+        "risk_level": "normal"
+      },
+      "108": {
+        "label_cn": "Motor 8",
+        "label_en": "Motor 8",
+        "description_cn": "Motor 8",
+        "description_en": "Motor 8",
+        "risk_level": "normal"
+      },
+      "109": {
+        "label_cn": "Motor 9",
+        "label_en": "Motor 9",
+        "description_cn": "Motor 9",
+        "description_en": "Motor 9",
+        "risk_level": "normal"
+      },
+      "110": {
+        "label_cn": "Motor 10",
+        "label_en": "Motor 10",
+        "description_cn": "Motor 10",
+        "description_en": "Motor 10",
+        "risk_level": "normal"
+      },
+      "111": {
+        "label_cn": "Motor 11",
+        "label_en": "Motor 11",
+        "description_cn": "Motor 11",
+        "description_en": "Motor 11",
+        "risk_level": "normal"
+      },
+      "112": {
+        "label_cn": "Motor 12",
+        "label_en": "Motor 12",
+        "description_cn": "Motor 12",
+        "description_en": "Motor 12",
+        "risk_level": "normal"
+      },
+      "201": {
+        "label_cn": "Servo 1",
+        "label_en": "Servo 1",
+        "description_cn": "Servo 1",
+        "description_en": "Servo 1",
+        "risk_level": "normal"
+      },
+      "202": {
+        "label_cn": "Servo 2",
+        "label_en": "Servo 2",
+        "description_cn": "Servo 2",
+        "description_en": "Servo 2",
+        "risk_level": "normal"
+      },
+      "203": {
+        "label_cn": "Servo 3",
+        "label_en": "Servo 3",
+        "description_cn": "Servo 3",
+        "description_en": "Servo 3",
+        "risk_level": "normal"
+      },
+      "204": {
+        "label_cn": "Servo 4",
+        "label_en": "Servo 4",
+        "description_cn": "Servo 4",
+        "description_en": "Servo 4",
+        "risk_level": "normal"
+      },
+      "205": {
+        "label_cn": "Servo 5",
+        "label_en": "Servo 5",
+        "description_cn": "Servo 5",
+        "description_en": "Servo 5",
+        "risk_level": "normal"
+      },
+      "206": {
+        "label_cn": "Servo 6",
+        "label_en": "Servo 6",
+        "description_cn": "Servo 6",
+        "description_en": "Servo 6",
+        "risk_level": "normal"
+      },
+      "207": {
+        "label_cn": "Servo 7",
+        "label_en": "Servo 7",
+        "description_cn": "Servo 7",
+        "description_en": "Servo 7",
+        "risk_level": "normal"
+      },
+      "208": {
+        "label_cn": "Servo 8",
+        "label_en": "Servo 8",
+        "description_cn": "Servo 8",
+        "description_en": "Servo 8",
+        "risk_level": "normal"
+      },
+      "301": {
+        "label_cn": "Peripheral via Actuator Set 1",
+        "label_en": "Peripheral via Actuator Set 1",
+        "description_cn": "Peripheral via Actuator Set 1",
+        "description_en": "Peripheral via Actuator Set 1",
+        "risk_level": "normal"
+      },
+      "302": {
+        "label_cn": "Peripheral via Actuator Set 2",
+        "label_en": "Peripheral via Actuator Set 2",
+        "description_cn": "Peripheral via Actuator Set 2",
+        "description_en": "Peripheral via Actuator Set 2",
+        "risk_level": "normal"
+      },
+      "303": {
+        "label_cn": "Peripheral via Actuator Set 3",
+        "label_en": "Peripheral via Actuator Set 3",
+        "description_cn": "Peripheral via Actuator Set 3",
+        "description_en": "Peripheral via Actuator Set 3",
+        "risk_level": "normal"
+      },
+      "304": {
+        "label_cn": "Peripheral via Actuator Set 4",
+        "label_en": "Peripheral via Actuator Set 4",
+        "description_cn": "Peripheral via Actuator Set 4",
+        "description_en": "Peripheral via Actuator Set 4",
+        "risk_level": "normal"
+      },
+      "305": {
+        "label_cn": "Peripheral via Actuator Set 5",
+        "label_en": "Peripheral via Actuator Set 5",
+        "description_cn": "Peripheral via Actuator Set 5",
+        "description_en": "Peripheral via Actuator Set 5",
+        "risk_level": "normal"
+      },
+      "306": {
+        "label_cn": "Peripheral via Actuator Set 6",
+        "label_en": "Peripheral via Actuator Set 6",
+        "description_cn": "Peripheral via Actuator Set 6",
+        "description_en": "Peripheral via Actuator Set 6",
+        "risk_level": "normal"
+      },
+      "400": {
+        "label_cn": "Landing Gear",
+        "label_en": "Landing Gear",
+        "description_cn": "Landing Gear",
+        "description_en": "Landing Gear",
+        "risk_level": "normal"
+      },
+      "401": {
+        "label_cn": "Parachute",
+        "label_en": "Parachute",
+        "description_cn": "Parachute",
+        "description_en": "Parachute",
+        "risk_level": "normal"
+      },
+      "402": {
+        "label_cn": "RC Roll",
+        "label_en": "RC Roll",
+        "description_cn": "RC Roll",
+        "description_en": "RC Roll",
+        "risk_level": "normal"
+      },
+      "403": {
+        "label_cn": "RC Pitch",
+        "label_en": "RC Pitch",
+        "description_cn": "RC Pitch",
+        "description_en": "RC Pitch",
+        "risk_level": "normal"
+      },
+      "404": {
+        "label_cn": "RC Throttle",
+        "label_en": "RC Throttle",
+        "description_cn": "RC Throttle",
+        "description_en": "RC Throttle",
+        "risk_level": "normal"
+      },
+      "405": {
+        "label_cn": "RC Yaw",
+        "label_en": "RC Yaw",
+        "description_cn": "RC Yaw",
+        "description_en": "RC Yaw",
+        "risk_level": "normal"
+      },
+      "406": {
+        "label_cn": "RC Flaps",
+        "label_en": "RC Flaps",
+        "description_cn": "RC Flaps",
+        "description_en": "RC Flaps",
+        "risk_level": "normal"
+      },
+      "407": {
+        "label_cn": "RC AUX 1",
+        "label_en": "RC AUX 1",
+        "description_cn": "RC AUX 1",
+        "description_en": "RC AUX 1",
+        "risk_level": "normal"
+      },
+      "408": {
+        "label_cn": "RC AUX 2",
+        "label_en": "RC AUX 2",
+        "description_cn": "RC AUX 2",
+        "description_en": "RC AUX 2",
+        "risk_level": "normal"
+      },
+      "409": {
+        "label_cn": "RC AUX 3",
+        "label_en": "RC AUX 3",
+        "description_cn": "RC AUX 3",
+        "description_en": "RC AUX 3",
+        "risk_level": "normal"
+      },
+      "410": {
+        "label_cn": "RC AUX 4",
+        "label_en": "RC AUX 4",
+        "description_cn": "RC AUX 4",
+        "description_en": "RC AUX 4",
+        "risk_level": "normal"
+      },
+      "411": {
+        "label_cn": "RC AUX 5",
+        "label_en": "RC AUX 5",
+        "description_cn": "RC AUX 5",
+        "description_en": "RC AUX 5",
+        "risk_level": "normal"
+      },
+      "412": {
+        "label_cn": "RC AUX 6",
+        "label_en": "RC AUX 6",
+        "description_cn": "RC AUX 6",
+        "description_en": "RC AUX 6",
+        "risk_level": "normal"
+      },
+      "420": {
+        "label_cn": "Gimbal Roll",
+        "label_en": "Gimbal Roll",
+        "description_cn": "Gimbal Roll",
+        "description_en": "Gimbal Roll",
+        "risk_level": "normal"
+      },
+      "421": {
+        "label_cn": "Gimbal Pitch",
+        "label_en": "Gimbal Pitch",
+        "description_cn": "Gimbal Pitch",
+        "description_en": "Gimbal Pitch",
+        "risk_level": "normal"
+      },
+      "422": {
+        "label_cn": "Gimbal Yaw",
+        "label_en": "Gimbal Yaw",
+        "description_cn": "Gimbal Yaw",
+        "description_en": "Gimbal Yaw",
+        "risk_level": "normal"
+      },
+      "430": {
+        "label_cn": "Gripper",
+        "label_en": "Gripper",
+        "description_cn": "Gripper",
+        "description_en": "Gripper",
+        "risk_level": "normal"
+      },
+      "440": {
+        "label_cn": "Landing Gear Wheel",
+        "label_en": "Landing Gear Wheel",
+        "description_cn": "Landing Gear Wheel",
+        "description_en": "Landing Gear Wheel",
+        "risk_level": "normal"
+      },
+      "450": {
+        "label_cn": "IC Engine Ignition",
+        "label_en": "IC Engine Ignition",
+        "description_cn": "IC Engine Ignition",
+        "description_en": "IC Engine Ignition",
+        "risk_level": "normal"
+      },
+      "451": {
+        "label_cn": "IC Engine Throttle",
+        "label_en": "IC Engine Throttle",
+        "description_cn": "IC Engine Throttle",
+        "description_en": "IC Engine Throttle",
+        "risk_level": "normal"
+      },
+      "452": {
+        "label_cn": "IC Engine Choke",
+        "label_en": "IC Engine Choke",
+        "description_cn": "IC Engine Choke",
+        "description_en": "IC Engine Choke",
+        "risk_level": "normal"
+      },
+      "453": {
+        "label_cn": "IC Engine Starter",
+        "label_en": "IC Engine Starter",
+        "description_cn": "IC Engine Starter",
+        "description_en": "IC Engine Starter",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "PWM_MAIN_FUNC4": {
+    "value_kind": "enum",
+    "description_cn": "MAIN4 ????????????????????",
+    "description_en": "SIM Channel 4 Output Function",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Constant Min",
+        "label_en": "Constant Min",
+        "description_cn": "Constant Min",
+        "description_en": "Constant Min",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Constant Max",
+        "label_en": "Constant Max",
+        "description_cn": "Constant Max",
+        "description_en": "Constant Max",
+        "risk_level": "normal"
+      },
+      "101": {
+        "label_cn": "Motor 1",
+        "label_en": "Motor 1",
+        "description_cn": "Motor 1",
+        "description_en": "Motor 1",
+        "risk_level": "normal"
+      },
+      "102": {
+        "label_cn": "Motor 2",
+        "label_en": "Motor 2",
+        "description_cn": "Motor 2",
+        "description_en": "Motor 2",
+        "risk_level": "normal"
+      },
+      "103": {
+        "label_cn": "Motor 3",
+        "label_en": "Motor 3",
+        "description_cn": "Motor 3",
+        "description_en": "Motor 3",
+        "risk_level": "normal"
+      },
+      "104": {
+        "label_cn": "Motor 4",
+        "label_en": "Motor 4",
+        "description_cn": "Motor 4",
+        "description_en": "Motor 4",
+        "risk_level": "normal"
+      },
+      "105": {
+        "label_cn": "Motor 5",
+        "label_en": "Motor 5",
+        "description_cn": "Motor 5",
+        "description_en": "Motor 5",
+        "risk_level": "normal"
+      },
+      "106": {
+        "label_cn": "Motor 6",
+        "label_en": "Motor 6",
+        "description_cn": "Motor 6",
+        "description_en": "Motor 6",
+        "risk_level": "normal"
+      },
+      "107": {
+        "label_cn": "Motor 7",
+        "label_en": "Motor 7",
+        "description_cn": "Motor 7",
+        "description_en": "Motor 7",
+        "risk_level": "normal"
+      },
+      "108": {
+        "label_cn": "Motor 8",
+        "label_en": "Motor 8",
+        "description_cn": "Motor 8",
+        "description_en": "Motor 8",
+        "risk_level": "normal"
+      },
+      "109": {
+        "label_cn": "Motor 9",
+        "label_en": "Motor 9",
+        "description_cn": "Motor 9",
+        "description_en": "Motor 9",
+        "risk_level": "normal"
+      },
+      "110": {
+        "label_cn": "Motor 10",
+        "label_en": "Motor 10",
+        "description_cn": "Motor 10",
+        "description_en": "Motor 10",
+        "risk_level": "normal"
+      },
+      "111": {
+        "label_cn": "Motor 11",
+        "label_en": "Motor 11",
+        "description_cn": "Motor 11",
+        "description_en": "Motor 11",
+        "risk_level": "normal"
+      },
+      "112": {
+        "label_cn": "Motor 12",
+        "label_en": "Motor 12",
+        "description_cn": "Motor 12",
+        "description_en": "Motor 12",
+        "risk_level": "normal"
+      },
+      "201": {
+        "label_cn": "Servo 1",
+        "label_en": "Servo 1",
+        "description_cn": "Servo 1",
+        "description_en": "Servo 1",
+        "risk_level": "normal"
+      },
+      "202": {
+        "label_cn": "Servo 2",
+        "label_en": "Servo 2",
+        "description_cn": "Servo 2",
+        "description_en": "Servo 2",
+        "risk_level": "normal"
+      },
+      "203": {
+        "label_cn": "Servo 3",
+        "label_en": "Servo 3",
+        "description_cn": "Servo 3",
+        "description_en": "Servo 3",
+        "risk_level": "normal"
+      },
+      "204": {
+        "label_cn": "Servo 4",
+        "label_en": "Servo 4",
+        "description_cn": "Servo 4",
+        "description_en": "Servo 4",
+        "risk_level": "normal"
+      },
+      "205": {
+        "label_cn": "Servo 5",
+        "label_en": "Servo 5",
+        "description_cn": "Servo 5",
+        "description_en": "Servo 5",
+        "risk_level": "normal"
+      },
+      "206": {
+        "label_cn": "Servo 6",
+        "label_en": "Servo 6",
+        "description_cn": "Servo 6",
+        "description_en": "Servo 6",
+        "risk_level": "normal"
+      },
+      "207": {
+        "label_cn": "Servo 7",
+        "label_en": "Servo 7",
+        "description_cn": "Servo 7",
+        "description_en": "Servo 7",
+        "risk_level": "normal"
+      },
+      "208": {
+        "label_cn": "Servo 8",
+        "label_en": "Servo 8",
+        "description_cn": "Servo 8",
+        "description_en": "Servo 8",
+        "risk_level": "normal"
+      },
+      "301": {
+        "label_cn": "Peripheral via Actuator Set 1",
+        "label_en": "Peripheral via Actuator Set 1",
+        "description_cn": "Peripheral via Actuator Set 1",
+        "description_en": "Peripheral via Actuator Set 1",
+        "risk_level": "normal"
+      },
+      "302": {
+        "label_cn": "Peripheral via Actuator Set 2",
+        "label_en": "Peripheral via Actuator Set 2",
+        "description_cn": "Peripheral via Actuator Set 2",
+        "description_en": "Peripheral via Actuator Set 2",
+        "risk_level": "normal"
+      },
+      "303": {
+        "label_cn": "Peripheral via Actuator Set 3",
+        "label_en": "Peripheral via Actuator Set 3",
+        "description_cn": "Peripheral via Actuator Set 3",
+        "description_en": "Peripheral via Actuator Set 3",
+        "risk_level": "normal"
+      },
+      "304": {
+        "label_cn": "Peripheral via Actuator Set 4",
+        "label_en": "Peripheral via Actuator Set 4",
+        "description_cn": "Peripheral via Actuator Set 4",
+        "description_en": "Peripheral via Actuator Set 4",
+        "risk_level": "normal"
+      },
+      "305": {
+        "label_cn": "Peripheral via Actuator Set 5",
+        "label_en": "Peripheral via Actuator Set 5",
+        "description_cn": "Peripheral via Actuator Set 5",
+        "description_en": "Peripheral via Actuator Set 5",
+        "risk_level": "normal"
+      },
+      "306": {
+        "label_cn": "Peripheral via Actuator Set 6",
+        "label_en": "Peripheral via Actuator Set 6",
+        "description_cn": "Peripheral via Actuator Set 6",
+        "description_en": "Peripheral via Actuator Set 6",
+        "risk_level": "normal"
+      },
+      "400": {
+        "label_cn": "Landing Gear",
+        "label_en": "Landing Gear",
+        "description_cn": "Landing Gear",
+        "description_en": "Landing Gear",
+        "risk_level": "normal"
+      },
+      "401": {
+        "label_cn": "Parachute",
+        "label_en": "Parachute",
+        "description_cn": "Parachute",
+        "description_en": "Parachute",
+        "risk_level": "normal"
+      },
+      "402": {
+        "label_cn": "RC Roll",
+        "label_en": "RC Roll",
+        "description_cn": "RC Roll",
+        "description_en": "RC Roll",
+        "risk_level": "normal"
+      },
+      "403": {
+        "label_cn": "RC Pitch",
+        "label_en": "RC Pitch",
+        "description_cn": "RC Pitch",
+        "description_en": "RC Pitch",
+        "risk_level": "normal"
+      },
+      "404": {
+        "label_cn": "RC Throttle",
+        "label_en": "RC Throttle",
+        "description_cn": "RC Throttle",
+        "description_en": "RC Throttle",
+        "risk_level": "normal"
+      },
+      "405": {
+        "label_cn": "RC Yaw",
+        "label_en": "RC Yaw",
+        "description_cn": "RC Yaw",
+        "description_en": "RC Yaw",
+        "risk_level": "normal"
+      },
+      "406": {
+        "label_cn": "RC Flaps",
+        "label_en": "RC Flaps",
+        "description_cn": "RC Flaps",
+        "description_en": "RC Flaps",
+        "risk_level": "normal"
+      },
+      "407": {
+        "label_cn": "RC AUX 1",
+        "label_en": "RC AUX 1",
+        "description_cn": "RC AUX 1",
+        "description_en": "RC AUX 1",
+        "risk_level": "normal"
+      },
+      "408": {
+        "label_cn": "RC AUX 2",
+        "label_en": "RC AUX 2",
+        "description_cn": "RC AUX 2",
+        "description_en": "RC AUX 2",
+        "risk_level": "normal"
+      },
+      "409": {
+        "label_cn": "RC AUX 3",
+        "label_en": "RC AUX 3",
+        "description_cn": "RC AUX 3",
+        "description_en": "RC AUX 3",
+        "risk_level": "normal"
+      },
+      "410": {
+        "label_cn": "RC AUX 4",
+        "label_en": "RC AUX 4",
+        "description_cn": "RC AUX 4",
+        "description_en": "RC AUX 4",
+        "risk_level": "normal"
+      },
+      "411": {
+        "label_cn": "RC AUX 5",
+        "label_en": "RC AUX 5",
+        "description_cn": "RC AUX 5",
+        "description_en": "RC AUX 5",
+        "risk_level": "normal"
+      },
+      "412": {
+        "label_cn": "RC AUX 6",
+        "label_en": "RC AUX 6",
+        "description_cn": "RC AUX 6",
+        "description_en": "RC AUX 6",
+        "risk_level": "normal"
+      },
+      "420": {
+        "label_cn": "Gimbal Roll",
+        "label_en": "Gimbal Roll",
+        "description_cn": "Gimbal Roll",
+        "description_en": "Gimbal Roll",
+        "risk_level": "normal"
+      },
+      "421": {
+        "label_cn": "Gimbal Pitch",
+        "label_en": "Gimbal Pitch",
+        "description_cn": "Gimbal Pitch",
+        "description_en": "Gimbal Pitch",
+        "risk_level": "normal"
+      },
+      "422": {
+        "label_cn": "Gimbal Yaw",
+        "label_en": "Gimbal Yaw",
+        "description_cn": "Gimbal Yaw",
+        "description_en": "Gimbal Yaw",
+        "risk_level": "normal"
+      },
+      "430": {
+        "label_cn": "Gripper",
+        "label_en": "Gripper",
+        "description_cn": "Gripper",
+        "description_en": "Gripper",
+        "risk_level": "normal"
+      },
+      "440": {
+        "label_cn": "Landing Gear Wheel",
+        "label_en": "Landing Gear Wheel",
+        "description_cn": "Landing Gear Wheel",
+        "description_en": "Landing Gear Wheel",
+        "risk_level": "normal"
+      },
+      "450": {
+        "label_cn": "IC Engine Ignition",
+        "label_en": "IC Engine Ignition",
+        "description_cn": "IC Engine Ignition",
+        "description_en": "IC Engine Ignition",
+        "risk_level": "normal"
+      },
+      "451": {
+        "label_cn": "IC Engine Throttle",
+        "label_en": "IC Engine Throttle",
+        "description_cn": "IC Engine Throttle",
+        "description_en": "IC Engine Throttle",
+        "risk_level": "normal"
+      },
+      "452": {
+        "label_cn": "IC Engine Choke",
+        "label_en": "IC Engine Choke",
+        "description_cn": "IC Engine Choke",
+        "description_en": "IC Engine Choke",
+        "risk_level": "normal"
+      },
+      "453": {
+        "label_cn": "IC Engine Starter",
+        "label_en": "IC Engine Starter",
+        "description_cn": "IC Engine Starter",
+        "description_en": "IC Engine Starter",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RTL_TYPE": {
+    "value_kind": "enum",
+    "description_cn": "???????????",
+    "description_en": "Return type",
+    "values": {
+      "0": {
+        "label_cn": "Return to closest safe point (home or rally point) via direct path.",
+        "label_en": "Return to closest safe point (home or rally point) via direct path.",
+        "description_cn": "Return to closest safe point (home or rally point) via direct path.",
+        "description_en": "Return to closest safe point (home or rally point) via direct path.",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Return to closest safe point other than home (mission landing pattern or rally point), via direct path. If no mission landing or rally points are defined return home via direct path. Always choose closest safe landing point if vehicle is a VTOL in hover mode.",
+        "label_en": "Return to closest safe point other than home (mission landing pattern or rally point), via direct path. If no mission landing or rally points are defined return home via direct path. Always choose closest safe landing point if vehicle is a VTOL in hover mode.",
+        "description_cn": "Return to closest safe point other than home (mission landing pattern or rally point), via direct path. If no mission landing or rally points are defined return home via direct path. Always choose closest safe landing point if vehicle is a VTOL in hover mode.",
+        "description_en": "Return to closest safe point other than home (mission landing pattern or rally point), via direct path. If no mission landing or rally points are defined return home via direct path. Always choose closest safe landing point if vehicle is a VTOL in hover mode.",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Return to a planned mission landing, if available, using the mission path, else return to home via the reverse mission path. Do not consider rally points.",
+        "label_en": "Return to a planned mission landing, if available, using the mission path, else return to home via the reverse mission path. Do not consider rally points.",
+        "description_cn": "Return to a planned mission landing, if available, using the mission path, else return to home via the reverse mission path. Do not consider rally points.",
+        "description_en": "Return to a planned mission landing, if available, using the mission path, else return to home via the reverse mission path. Do not consider rally points.",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Return via direct path to closest destination: home, start of mission landing pattern or safe point. If the destination is a mission landing pattern, follow the pattern to land.",
+        "label_en": "Return via direct path to closest destination: home, start of mission landing pattern or safe point. If the destination is a mission landing pattern, follow the pattern to land.",
+        "description_cn": "Return via direct path to closest destination: home, start of mission landing pattern or safe point. If the destination is a mission landing pattern, follow the pattern to land.",
+        "description_en": "Return via direct path to closest destination: home, start of mission landing pattern or safe point. If the destination is a mission landing pattern, follow the pattern to land.",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Return to the planned mission landing, or to home via the reverse mission path, whichever is closer by counting waypoints. Do not consider rally points.",
+        "label_en": "Return to the planned mission landing, or to home via the reverse mission path, whichever is closer by counting waypoints. Do not consider rally points.",
+        "description_cn": "Return to the planned mission landing, or to home via the reverse mission path, whichever is closer by counting waypoints. Do not consider rally points.",
+        "description_en": "Return to the planned mission landing, or to home via the reverse mission path, whichever is closer by counting waypoints. Do not consider rally points.",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Return directly to safe landing point (do not consider mission landing and Home)",
+        "label_en": "Return directly to safe landing point (do not consider mission landing and Home)",
+        "description_cn": "Return directly to safe landing point (do not consider mission landing and Home)",
+        "description_en": "Return directly to safe landing point (do not consider mission landing and Home)",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "GF_PREDICT": {
+    "value_kind": "enum",
+    "description_cn": "??????????????",
+    "description_en": "[EXPERIMENTAL] Use Pre-emptive geofence triggering",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "GF_SOURCE": {
+    "value_kind": "enum",
+    "description_cn": "?????????",
+    "description_en": "Geofence source",
+    "values": {
+      "0": {
+        "label_cn": "GPOS",
+        "label_en": "GPOS",
+        "description_cn": "GPOS",
+        "description_en": "GPOS",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "GPS",
+        "label_en": "GPS",
+        "description_cn": "GPS",
+        "description_en": "GPS",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_ARM_WO_GPS": {
+    "value_kind": "enum",
+    "description_cn": "???? GNSS ????????",
+    "description_en": "Arming without GNSS configuration",
+    "values": {
+      "0": {
+        "label_cn": "禁止解锁",
+        "label_en": "Deny arming",
+        "description_cn": "禁止解锁",
+        "description_en": "Deny arming",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "允许解锁（带警告）",
+        "label_en": "Allow arming (with warning)",
+        "description_cn": "允许解锁（带警告）",
+        "description_en": "Allow arming (with warning)",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "允许解锁（无警告）",
+        "label_en": "Allow arming (no warning)",
+        "description_cn": "允许解锁（无警告）",
+        "description_en": "Allow arming (no warning)",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_ARM_MAG_STR": {
+    "value_kind": "enum",
+    "description_cn": "????????????????",
+    "description_en": "Enable mag strength preflight check",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "禁止解锁",
+        "label_en": "Deny arming",
+        "description_cn": "禁止解锁",
+        "description_en": "Deny arming",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "仅警告",
+        "label_en": "Warning only",
+        "description_cn": "仅警告",
+        "description_en": "Warning only",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_ARM_MIS_REQ": {
+    "value_kind": "enum",
+    "description_cn": "?????????????????",
+    "description_en": "Require valid mission to arm",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_ARM_SDCARD": {
+    "value_kind": "enum",
+    "description_cn": "?? SD ??????????",
+    "description_en": "Enable FMU SD card detection check",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "仅警告",
+        "label_en": "Warning only",
+        "description_cn": "仅警告",
+        "description_en": "Warning only",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Enforce SD card presence",
+        "label_en": "Enforce SD card presence",
+        "description_cn": "Enforce SD card presence",
+        "description_en": "Enforce SD card presence",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_ARM_CHK_ESCS": {
+    "value_kind": "enum",
+    "description_cn": "??????????? ESC ???",
+    "description_en": "Enable checks on ESCs that report telemetry",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_ARM_HFLT_CHK": {
+    "value_kind": "enum",
+    "description_cn": "?? SD ?? hardfault/watchdog ?????????",
+    "description_en": "Enable FMU SD card hardfault / watchdog detection check",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "COM_PREARM_MODE": {
+    "value_kind": "enum",
+    "description_cn": "?? prearmed ??????",
+    "description_en": "Condition to enter prearmed mode",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "安全按钮",
+        "label_en": "Safety button",
+        "description_cn": "安全按钮",
+        "description_en": "Safety button",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "始终",
+        "label_en": "Always",
+        "description_cn": "始终",
+        "description_en": "Always",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "SYS_HAS_GPS": {
+    "value_kind": "enum",
+    "description_cn": "声明系统是否安装 GPS。",
+    "description_en": "Control if the vehicle has a GPS",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "SYS_HAS_BARO": {
+    "value_kind": "enum",
+    "description_cn": "声明系统是否安装气压计。",
+    "description_en": "Control if the vehicle has a barometer",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "FD_ACT_EN": {
+    "value_kind": "enum",
+    "description_cn": "控制故障检测触发后是否执行动作。",
+    "description_en": "Enable Actuator Failure check",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "FD_ESCS_EN": {
+    "value_kind": "enum",
+    "description_cn": "控制 ESC 故障检测。",
+    "description_en": "Enable checks on ESCs that report their arming state",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_ROLL": {
+    "value_kind": "enum",
+    "description_cn": "?????????",
+    "description_en": "Roll control channel mapping",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_PITCH": {
+    "value_kind": "enum",
+    "description_cn": "?????????",
+    "description_en": "Pitch control channel mapping",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_YAW": {
+    "value_kind": "enum",
+    "description_cn": "?????????",
+    "description_en": "Yaw control channel mapping",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_THROTTLE": {
+    "value_kind": "enum",
+    "description_cn": "?????????",
+    "description_en": "Throttle control channel mapping",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_MODE_SW": {
+    "value_kind": "enum",
+    "description_cn": "???????????",
+    "description_en": "Mode switch channel mapping (deprecated)",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_RETURN_SW": {
+    "value_kind": "enum",
+    "description_cn": "???????????",
+    "description_en": "Return switch channel",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "RC_MAP_ARM_SW": {
+    "value_kind": "enum",
+    "description_cn": "???????????",
+    "description_en": "Arm switch channel",
+    "values": {
+      "0": {
+        "label_cn": "Unassigned",
+        "label_en": "Unassigned",
+        "description_cn": "Unassigned",
+        "description_en": "Unassigned",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "Channel 1",
+        "label_en": "Channel 1",
+        "description_cn": "Channel 1",
+        "description_en": "Channel 1",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Channel 2",
+        "label_en": "Channel 2",
+        "description_cn": "Channel 2",
+        "description_en": "Channel 2",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "Channel 3",
+        "label_en": "Channel 3",
+        "description_cn": "Channel 3",
+        "description_en": "Channel 3",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Channel 4",
+        "label_en": "Channel 4",
+        "description_cn": "Channel 4",
+        "description_en": "Channel 4",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Channel 5",
+        "label_en": "Channel 5",
+        "description_cn": "Channel 5",
+        "description_en": "Channel 5",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Channel 6",
+        "label_en": "Channel 6",
+        "description_cn": "Channel 6",
+        "description_en": "Channel 6",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Channel 7",
+        "label_en": "Channel 7",
+        "description_cn": "Channel 7",
+        "description_en": "Channel 7",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Channel 8",
+        "label_en": "Channel 8",
+        "description_cn": "Channel 8",
+        "description_en": "Channel 8",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Channel 9",
+        "label_en": "Channel 9",
+        "description_cn": "Channel 9",
+        "description_en": "Channel 9",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "Channel 10",
+        "label_en": "Channel 10",
+        "description_cn": "Channel 10",
+        "description_en": "Channel 10",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Channel 11",
+        "label_en": "Channel 11",
+        "description_cn": "Channel 11",
+        "description_en": "Channel 11",
+        "risk_level": "normal"
+      },
+      "12": {
+        "label_cn": "Channel 12",
+        "label_en": "Channel 12",
+        "description_cn": "Channel 12",
+        "description_en": "Channel 12",
+        "risk_level": "normal"
+      },
+      "13": {
+        "label_cn": "Channel 13",
+        "label_en": "Channel 13",
+        "description_cn": "Channel 13",
+        "description_en": "Channel 13",
+        "risk_level": "normal"
+      },
+      "14": {
+        "label_cn": "Channel 14",
+        "label_en": "Channel 14",
+        "description_cn": "Channel 14",
+        "description_en": "Channel 14",
+        "risk_level": "normal"
+      },
+      "15": {
+        "label_cn": "Channel 15",
+        "label_en": "Channel 15",
+        "description_cn": "Channel 15",
+        "description_en": "Channel 15",
+        "risk_level": "normal"
+      },
+      "16": {
+        "label_cn": "Channel 16",
+        "label_en": "Channel 16",
+        "description_cn": "Channel 16",
+        "description_en": "Channel 16",
+        "risk_level": "normal"
+      },
+      "17": {
+        "label_cn": "Channel 17",
+        "label_en": "Channel 17",
+        "description_cn": "Channel 17",
+        "description_en": "Channel 17",
+        "risk_level": "normal"
+      },
+      "18": {
+        "label_cn": "Channel 18",
+        "label_en": "Channel 18",
+        "description_cn": "Channel 18",
+        "description_en": "Channel 18",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "MAV_PROTO_VER": {
+    "value_kind": "enum",
+    "description_cn": "MAVLink ???????",
+    "description_en": "MAVLink protocol version",
+    "values": {
+      "1": {
+        "label_cn": "Version 1 with auto-upgrade to v2 if detected",
+        "label_en": "Version 1 with auto-upgrade to v2 if detected",
+        "description_cn": "Version 1 with auto-upgrade to v2 if detected",
+        "description_en": "Version 1 with auto-upgrade to v2 if detected",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "Version 2",
+        "label_en": "Version 2",
+        "description_cn": "Version 2",
+        "description_en": "Version 2",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "CBRK_USB_CHK": {
+    "value_kind": "enum",
+    "description_cn": "设置为特定熔断值后禁用 USB 连接检查，仅测试阶段使用。",
+    "description_en": "Circuit breaker for USB link check",
+    "values": {
+      "197848": {
+        "label_cn": "禁用 USB 连接检查",
+        "label_en": "Disable USB link check",
+        "description_cn": "禁用 USB 连接检查",
+        "description_en": "Disable USB link check",
+        "risk_level": "danger"
+      },
+      "0": {
+        "label_cn": "启用 USB 连接检查（推荐）",
+        "label_en": "Enable USB link check",
+        "description_cn": "启用 USB 连接检查（推荐）",
+        "description_en": "Enable USB link check",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "CBRK_SUPPLY_CHK": {
+    "value_kind": "enum",
+    "description_cn": "设置为特定熔断值后禁用电源有效性检查。",
+    "description_en": "Circuit breaker for power supply check",
+    "values": {
+      "894281": {
+        "label_cn": "禁用电源有效性检查",
+        "label_en": "Disable power supply check",
+        "description_cn": "禁用电源有效性检查",
+        "description_en": "Disable power supply check",
+        "risk_level": "danger"
+      },
+      "0": {
+        "label_cn": "启用电源有效性检查（推荐）",
+        "label_en": "Enable power supply check",
+        "description_cn": "启用电源有效性检查（推荐）",
+        "description_en": "Enable power supply check",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "CBRK_IO_SAFETY": {
+    "value_kind": "enum",
+    "description_cn": "设置为特定熔断值后禁用 IO safety。",
+    "description_en": "Circuit breaker for IO safety",
+    "values": {
+      "22027": {
+        "label_cn": "禁用 IO 安全开关",
+        "label_en": "Disable IO safety",
+        "description_cn": "禁用 IO 安全开关",
+        "description_en": "Disable IO safety",
+        "risk_level": "danger"
+      },
+      "0": {
+        "label_cn": "启用 IO 安全开关（推荐）",
+        "label_en": "Enable IO safety",
+        "description_cn": "启用 IO 安全开关（推荐）",
+        "description_en": "Enable IO safety",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "CBRK_FLIGHTTERM": {
+    "value_kind": "enum",
+    "description_cn": "设置为特定熔断值后禁用部分飞行终止动作。",
+    "description_en": "Circuit breaker for flight termination",
+    "values": {
+      "121212": {
+        "label_cn": "禁用飞行终止动作",
+        "label_en": "Disable flight termination action",
+        "description_cn": "禁用飞行终止动作",
+        "description_en": "Disable flight termination action",
+        "risk_level": "danger"
+      },
+      "0": {
+        "label_cn": "启用飞行终止动作（推荐）",
+        "label_en": "Enable flight termination action",
+        "description_cn": "启用飞行终止动作（推荐）",
+        "description_en": "Enable flight termination action",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "CBRK_BUZZER": {
+    "value_kind": "enum",
+    "description_cn": "控制蜂鸣器或启动音禁用。",
+    "description_en": "Circuit breaker for disabling buzzer",
+    "values": {
+      "0": {
+        "label_cn": "启用蜂鸣器",
+        "label_en": "Enable buzzer",
+        "description_cn": "启用蜂鸣器",
+        "description_en": "Enable buzzer",
+        "risk_level": "normal"
+      },
+      "782090": {
+        "label_cn": "禁用启动提示音",
+        "label_en": "Disable startup tune",
+        "description_cn": "禁用启动提示音",
+        "description_en": "Disable startup tune",
+        "risk_level": "danger"
+      },
+      "782097": {
+        "label_cn": "禁用蜂鸣器提示",
+        "label_en": "Disable buzzer audio notification",
+        "description_cn": "禁用蜂鸣器提示",
+        "description_en": "Disable buzzer audio notification",
+        "risk_level": "danger"
+      }
+    }
+  },
+  "CBRK_VTOLARMING": {
+    "value_kind": "enum",
+    "description_cn": "允许 VTOL 在固定翼模式解锁的熔断参数。",
+    "description_en": "Circuit breaker for arming in fixed-wing mode check",
+    "values": {
+      "0": {
+        "label_cn": "禁止 VTOL 固定翼模式解锁（推荐）",
+        "label_en": "Disallow VTOL fixed-wing arming",
+        "description_cn": "禁止 VTOL 固定翼模式解锁（推荐）",
+        "description_en": "Disallow VTOL fixed-wing arming",
+        "risk_level": "normal"
+      },
+      "159753": {
+        "label_cn": "允许 VTOL 固定翼模式解锁",
+        "label_en": "Allow VTOL fixed-wing arming",
+        "description_cn": "允许 VTOL 固定翼模式解锁",
+        "description_en": "Allow VTOL fixed-wing arming",
+        "risk_level": "danger"
+      }
+    }
+  },
+  "SYS_HAS_MAG": {
+    "value_kind": "enum",
+    "description_cn": "声明系统是否安装磁罗盘。",
+    "description_en": "Control if and how many magnetometers are expected",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "FD_FAIL_P": {
+    "value_kind": "enum",
+    "description_cn": "控制俯仰姿态故障检测。",
+    "description_en": "FailureDetector Max Pitch",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "FD_FAIL_R": {
+    "value_kind": "enum",
+    "description_cn": "控制横滚姿态故障检测。",
+    "description_en": "FailureDetector Max Roll",
+    "values": {
+      "0": {
+        "label_cn": "否 / 禁用",
+        "label_en": "No / Disabled",
+        "description_cn": "关闭或声明不存在。",
+        "description_en": "Disabled or not present.",
+        "risk_level": "caution"
+      },
+      "1": {
+        "label_cn": "是 / 启用",
+        "label_en": "Yes / Enabled",
+        "description_cn": "开启或声明存在。",
+        "description_en": "Enabled or present.",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_GPS_CTRL": {
+    "value_kind": "bitmask",
+    "description_cn": "控制 EKF 是否融合 GNSS 经纬度、高度、速度和双天线航向。",
+    "description_en": "GNSS sensor aiding",
+    "values": {
+      "0": {
+        "label_cn": "经纬度",
+        "label_en": "Lon/lat",
+        "description_cn": "经纬度",
+        "description_en": "Lon/lat",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "高度",
+        "label_en": "Altitude",
+        "description_cn": "高度",
+        "description_en": "Altitude",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "三维速度",
+        "label_en": "3D velocity",
+        "description_cn": "三维速度",
+        "description_en": "3D velocity",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "双天线航向",
+        "label_en": "Dual antenna heading",
+        "description_cn": "双天线航向",
+        "description_en": "Dual antenna heading",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_BARO_CTRL": {
+    "value_kind": "enum",
+    "description_cn": "控制 EKF 是否使用气压计高度辅助。",
+    "description_en": "Barometric sensor height aiding",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_EV_CTRL": {
+    "value_kind": "bitmask",
+    "description_cn": "控制 EKF 是否融合外部视觉位置、速度和航向。",
+    "description_en": "External vision (EV) sensor aiding",
+    "values": {
+      "0": {
+        "label_cn": "水平位置",
+        "label_en": "Horizontal position",
+        "description_cn": "水平位置",
+        "description_en": "Horizontal position",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "垂直位置",
+        "label_en": "Vertical position",
+        "description_cn": "垂直位置",
+        "description_en": "Vertical position",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "三维速度",
+        "label_en": "3D velocity",
+        "description_cn": "三维速度",
+        "description_en": "3D velocity",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "航向",
+        "label_en": "Yaw",
+        "description_cn": "航向",
+        "description_en": "Yaw",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_OF_CTRL": {
+    "value_kind": "enum",
+    "description_cn": "控制 EKF 是否融合光流数据。",
+    "description_en": "Optical flow aiding",
+    "values": {
+      "0": {
+        "label_cn": "禁用",
+        "label_en": "Disabled",
+        "description_cn": "禁用",
+        "description_en": "Disabled",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_RNG_CTRL": {
+    "value_kind": "enum",
+    "description_cn": "控制 EKF 是否融合测距仪高度。",
+    "description_en": "Range sensor height aiding",
+    "values": {
+      "0": {
+        "label_cn": "禁用测距融合",
+        "label_en": "Disable range fusion",
+        "description_cn": "禁用测距融合",
+        "description_en": "Disable range fusion",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "启用（条件模式）",
+        "label_en": "Enabled (conditional mode)",
+        "description_cn": "启用（条件模式）",
+        "description_en": "Enabled (conditional mode)",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "启用",
+        "label_en": "Enabled",
+        "description_cn": "启用",
+        "description_en": "Enabled",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_HGT_REF": {
+    "value_kind": "enum",
+    "description_cn": "选择 EKF 高度估计收敛到的参考高度源。",
+    "description_en": "Determines the reference source of height data used by the EKF",
+    "values": {
+      "0": {
+        "label_cn": "气压计",
+        "label_en": "Barometric pressure",
+        "description_cn": "气压计",
+        "description_en": "Barometric pressure",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "GPS",
+        "label_en": "GPS",
+        "description_cn": "GPS",
+        "description_en": "GPS",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "测距传感器",
+        "label_en": "Range sensor",
+        "description_cn": "测距传感器",
+        "description_en": "Range sensor",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "视觉",
+        "label_en": "Vision",
+        "description_cn": "视觉",
+        "description_en": "Vision",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_MAG_TYPE": {
+    "value_kind": "enum",
+    "description_cn": "控制磁罗盘融合方式，可用于无磁罗盘或磁干扰测试。",
+    "description_en": "Type of magnetometer fusion",
+    "values": {
+      "0": {
+        "label_cn": "自动",
+        "label_en": "Automatic",
+        "description_cn": "自动",
+        "description_en": "Automatic",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "磁航向",
+        "label_en": "Magnetic heading",
+        "description_cn": "磁航向",
+        "description_en": "Magnetic heading",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "不使用",
+        "label_en": "None",
+        "description_cn": "不使用",
+        "description_en": "None",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "仅初始化",
+        "label_en": "Init",
+        "description_cn": "仅初始化",
+        "description_en": "Init",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_MAG_CHECK": {
+    "value_kind": "bitmask",
+    "description_cn": "控制磁场强度、倾角、WMM 等有效性检查。",
+    "description_en": "Magnetic field strength test selection",
+    "values": {
+      "0": {
+        "label_cn": "磁场强度检查",
+        "label_en": "Strength (EKF2_MAG_CHK_STR)",
+        "description_cn": "磁场强度检查",
+        "description_en": "Strength (EKF2_MAG_CHK_STR)",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "磁倾角检查",
+        "label_en": "Inclination (EKF2_MAG_CHK_INC)",
+        "description_cn": "磁倾角检查",
+        "description_en": "Inclination (EKF2_MAG_CHK_INC)",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "等待 WMM 磁场模型",
+        "label_en": "Wait for WMM",
+        "description_cn": "等待 WMM 磁场模型",
+        "description_en": "Wait for WMM",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_GPS_CHECK": {
+    "value_kind": "bitmask",
+    "description_cn": "控制 EKF 使用 GPS 前需要通过哪些质量检查。",
+    "description_en": "Integer bitmask controlling GPS checks",
+    "values": {
+      "0": {
+        "label_cn": "Sat count (EKF2_REQ_NSATS)",
+        "label_en": "Sat count (EKF2_REQ_NSATS)",
+        "description_cn": "Sat count (EKF2_REQ_NSATS)",
+        "description_en": "Sat count (EKF2_REQ_NSATS)",
+        "risk_level": "normal"
+      },
+      "1": {
+        "label_cn": "PDOP (EKF2_REQ_PDOP)",
+        "label_en": "PDOP (EKF2_REQ_PDOP)",
+        "description_cn": "PDOP (EKF2_REQ_PDOP)",
+        "description_en": "PDOP (EKF2_REQ_PDOP)",
+        "risk_level": "normal"
+      },
+      "2": {
+        "label_cn": "EPH (EKF2_REQ_EPH)",
+        "label_en": "EPH (EKF2_REQ_EPH)",
+        "description_cn": "EPH (EKF2_REQ_EPH)",
+        "description_en": "EPH (EKF2_REQ_EPH)",
+        "risk_level": "normal"
+      },
+      "3": {
+        "label_cn": "EPV (EKF2_REQ_EPV)",
+        "label_en": "EPV (EKF2_REQ_EPV)",
+        "description_cn": "EPV (EKF2_REQ_EPV)",
+        "description_en": "EPV (EKF2_REQ_EPV)",
+        "risk_level": "normal"
+      },
+      "4": {
+        "label_cn": "Speed accuracy (EKF2_REQ_SACC)",
+        "label_en": "Speed accuracy (EKF2_REQ_SACC)",
+        "description_cn": "Speed accuracy (EKF2_REQ_SACC)",
+        "description_en": "Speed accuracy (EKF2_REQ_SACC)",
+        "risk_level": "normal"
+      },
+      "5": {
+        "label_cn": "Horizontal position drift (EKF2_REQ_HDRIFT)",
+        "label_en": "Horizontal position drift (EKF2_REQ_HDRIFT)",
+        "description_cn": "Horizontal position drift (EKF2_REQ_HDRIFT)",
+        "description_en": "Horizontal position drift (EKF2_REQ_HDRIFT)",
+        "risk_level": "normal"
+      },
+      "6": {
+        "label_cn": "Vertical position drift (EKF2_REQ_VDRIFT)",
+        "label_en": "Vertical position drift (EKF2_REQ_VDRIFT)",
+        "description_cn": "Vertical position drift (EKF2_REQ_VDRIFT)",
+        "description_en": "Vertical position drift (EKF2_REQ_VDRIFT)",
+        "risk_level": "normal"
+      },
+      "7": {
+        "label_cn": "Horizontal speed offset (EKF2_REQ_HDRIFT)",
+        "label_en": "Horizontal speed offset (EKF2_REQ_HDRIFT)",
+        "description_cn": "Horizontal speed offset (EKF2_REQ_HDRIFT)",
+        "description_en": "Horizontal speed offset (EKF2_REQ_HDRIFT)",
+        "risk_level": "normal"
+      },
+      "8": {
+        "label_cn": "Vertical speed offset (EKF2_REQ_VDRIFT)",
+        "label_en": "Vertical speed offset (EKF2_REQ_VDRIFT)",
+        "description_cn": "Vertical speed offset (EKF2_REQ_VDRIFT)",
+        "description_en": "Vertical speed offset (EKF2_REQ_VDRIFT)",
+        "risk_level": "normal"
+      },
+      "9": {
+        "label_cn": "Spoofing",
+        "label_en": "Spoofing",
+        "description_cn": "Spoofing",
+        "description_en": "Spoofing",
+        "risk_level": "normal"
+      },
+      "10": {
+        "label_cn": "GPS fix type (EKF2_REQ_FIX)",
+        "label_en": "GPS fix type (EKF2_REQ_FIX)",
+        "description_cn": "GPS fix type (EKF2_REQ_FIX)",
+        "description_en": "GPS fix type (EKF2_REQ_FIX)",
+        "risk_level": "normal"
+      },
+      "11": {
+        "label_cn": "Jamming",
+        "label_en": "Jamming",
+        "description_cn": "Jamming",
+        "description_en": "Jamming",
+        "risk_level": "normal"
+      }
+    }
+  },
+  "EKF2_TERR_MASK": {
+    "value_kind": "bitmask",
+    "description_cn": "地形估计辅助来源按位组合。",
+    "description_en": "Terrain estimator aiding source bitmask.",
+    "values": {}
+  }
+}
