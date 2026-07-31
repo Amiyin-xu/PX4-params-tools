@@ -8,7 +8,7 @@ from px4_param_tool.core.params_file import read_params_file
 from px4_param_tool.core.report_generator import render_diff_report
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "my_doc" / "1.params"
+SAMPLE = ROOT / "px4_param_tool" / "tests" / "fixtures" / "px4_sample.params"
 PROFILE = ROOT / "px4_param_tool" / "profiles" / "px4_param_profile.json"
 
 
@@ -47,4 +47,3 @@ def test_render_report() -> None:
     assert "# PX4 参数差异报告" in report
     assert "RTL_RETURN_ALT" in report
     assert "返航高度" in report
-

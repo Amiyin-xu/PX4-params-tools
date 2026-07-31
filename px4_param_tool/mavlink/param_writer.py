@@ -6,7 +6,15 @@ import time
 from typing import Callable
 
 from px4_param_tool.mavlink.document_adapter import encode_mavlink_param_value, format_mavlink_param_value, mavlink_values_equal
-from px4_param_tool.mavlink.param_reader import MavlinkConnectionConfig, MavlinkReadError, _close_mavlink_connection, _decode_param_id, _ensure_serial_dependency
+from px4_param_tool.mavlink.param_reader import (
+    MavlinkConnectionConfig,
+    MavlinkReadError,
+    _close_mavlink_connection,
+    _decode_param_id,
+    _ensure_serial_dependency,
+    _send_gcs_heartbeat,
+    _wait_for_autopilot_heartbeat,
+)
 
 ProgressCallback = Callable[[int, int, str], None]
 
@@ -57,8 +65,16 @@ def write_params(config: MavlinkConnectionConfig, requests: list[ParamWriteReque
     _emit(progress, 0, len(requests), "正在连接飞控...")
     try:
         try:
-            master = mavutil.mavlink_connection(config.endpoint, baud=config.baud, autoreconnect=False)
-            heartbeat = master.wait_heartbeat(timeout=config.heartbeat_timeout)
+            master = mavutil.mavlink_connection(
+                config.endpoint,
+                baud=config.baud,
+                autoreconnect=False,
+                source_system=255,
+                source_component=getattr(mavutil.mavlink, "MAV_COMP_ID_MISSIONPLANNER", 190),
+            )
+            heartbeat = _wait_for_autopilot_heartbeat(master, mavutil.mavlink, config.heartbeat_timeout)
+        except MavlinkReadError:
+            raise
         except Exception as exc:
             message = str(exc)
             if "permission" in message.lower() or "access is denied" in message.lower():
@@ -71,7 +87,14 @@ def write_params(config: MavlinkConnectionConfig, requests: list[ParamWriteReque
 
         for index, request in enumerate(requests, start=1):
             _emit(progress, index - 1, len(requests), f"正在写入 {index} / {len(requests)}：{request.name}")
-            result = _write_one(master, target_system, target_component, request)
+            _send_gcs_heartbeat(master, mavutil.mavlink)
+            result = _write_one(
+                master,
+                target_system,
+                target_component,
+                request,
+                heartbeat=lambda: _send_gcs_heartbeat(master, mavutil.mavlink),
+            )
             results.append(result)
             _emit(progress, index, len(requests), f"已完成 {index} / {len(requests)}：{request.name}，{result.message}")
 
@@ -80,7 +103,13 @@ def write_params(config: MavlinkConnectionConfig, requests: list[ParamWriteReque
         _close_mavlink_connection(master)
 
 
-def _write_one(master: object, target_system: int, target_component: int, request: ParamWriteRequest) -> ParamWriteResult:
+def _write_one(
+    master: object,
+    target_system: int,
+    target_component: int,
+    request: ParamWriteRequest,
+    heartbeat: Callable[[], None] | None = None,
+) -> ParamWriteResult:
     try:
         encoded_value = encode_mavlink_param_value(request.target_value, request.mav_type)
         master.mav.param_set_send(
@@ -102,8 +131,13 @@ def _write_one(master: object, target_system: int, target_component: int, reques
         )
 
     deadline = time.monotonic() + 3.0
+    next_heartbeat_time = time.monotonic() + 1.0
     last_confirmed = ""
     while time.monotonic() < deadline:
+        now = time.monotonic()
+        if heartbeat is not None and now >= next_heartbeat_time:
+            heartbeat()
+            next_heartbeat_time = now + 1.0
         msg = master.recv_match(type="PARAM_VALUE", blocking=True, timeout=0.2)
         if msg is None:
             continue

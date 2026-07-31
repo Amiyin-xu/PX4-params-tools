@@ -1,4 +1,7 @@
-name: Build Windows Installer
+name: Build Windows Release
+
+permissions:
+  contents: write
 
 on:
   workflow_dispatch:
@@ -22,21 +25,70 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-          python -m pip install pyinstaller
+          python -m pip install ".[gui,dev]"
 
       - name: Run tests
         run: |
           python -m pytest px4_param_tool/tests -q
+
+      - name: Build Python SDK wheel
+        run: |
+          python -m build --wheel
+
+      - name: Verify Python SDK wheel
+        run: |
+          python -m venv .wheel-verify
+          .\.wheel-verify\Scripts\python.exe -m pip install --upgrade pip
+          $wheel = Get-ChildItem dist\*.whl | Select-Object -First 1
+          .\.wheel-verify\Scripts\python.exe -m pip install $wheel.FullName
+          .\.wheel-verify\Scripts\python.exe -c "from px4_param_tool import __version__; from px4_param_tool.api import PX4ParamClient; print(__version__, PX4ParamClient.__name__)"
+
+      - name: Assemble Python SDK bundle
+        run: |
+          $sdkDir = "build\PX4ParamTool-Python-SDK"
+          New-Item -ItemType Directory -Force $sdkDir | Out-Null
+          Copy-Item dist\*.whl $sdkDir
+          Copy-Item requirements-api.txt $sdkDir
+          Copy-Item API使用说明.md $sdkDir
+          Copy-Item API最小操作步骤.md $sdkDir
+          New-Item -ItemType Directory -Force "$sdkDir\examples" | Out-Null
+          Copy-Item examples\*.py "$sdkDir\examples"
+          Compress-Archive -Path "$sdkDir\*" -DestinationPath dist\PX4ParamTool-Python-SDK.zip -Force
+
+      - name: Upload Python SDK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PX4ParamTool-Python-SDK
+          path: |
+            dist/*.whl
+            dist/PX4ParamTool-Python-SDK.zip
 
       - name: Build portable app
         run: |
           pyinstaller --name PX4ParamTool --windowed --onedir `
             --add-data "px4_param_tool\profiles;px4_param_tool\profiles" `
             run_px4_param_tool.py
+          Compress-Archive -Path dist\PX4ParamTool\* -DestinationPath dist\PX4ParamTool-Windows-Portable.zip -Force
 
       - name: Upload portable app
         uses: actions/upload-artifact@v4
         with:
           name: PX4ParamTool-Windows-Portable
           path: dist/PX4ParamTool
+
+      - name: Publish tagged GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $assets = @(
+            (Get-ChildItem dist\*.whl | Select-Object -First 1).FullName
+            (Resolve-Path dist\PX4ParamTool-Python-SDK.zip).Path
+            (Resolve-Path dist\PX4ParamTool-Windows-Portable.zip).Path
+          )
+          gh release view $env:GITHUB_REF_NAME 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:GITHUB_REF_NAME @assets --clobber
+          } else {
+            gh release create $env:GITHUB_REF_NAME @assets --generate-notes --title $env:GITHUB_REF_NAME
+          }

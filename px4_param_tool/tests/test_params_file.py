@@ -7,7 +7,7 @@ import pytest
 from px4_param_tool.core.params_file import ParamsFileError, read_params_file, write_params_file
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "my_doc" / "1.params"
+SAMPLE = ROOT / "px4_param_tool" / "tests" / "fixtures" / "px4_sample.params"
 
 
 def test_read_px4_params_file() -> None:
@@ -16,7 +16,7 @@ def test_read_px4_params_file() -> None:
     assert document.is_px4
     assert document.headers["Stack"] == "PX4 Pro"
     assert document.headers["Vehicle"] == "Quadrotor"
-    assert len(document.params) == 903
+    assert len(document.params) == 5
     assert document.params["BAT1_N_CELLS"].value == "4"
     assert document.params["RTL_RETURN_ALT"].mav_type == 9
 
@@ -30,7 +30,7 @@ def test_write_params_file_round_trip(tmp_path: Path) -> None:
     reloaded = read_params_file(output)
 
     assert reloaded.is_px4
-    assert len(reloaded.params) == 903
+    assert len(reloaded.params) == 5
     assert reloaded.params["RTL_RETURN_ALT"].value == "50.000000000000000000"
 
 
@@ -40,4 +40,3 @@ def test_reject_non_px4_file(tmp_path: Path) -> None:
 
     with pytest.raises(ParamsFileError):
         read_params_file(path)
-

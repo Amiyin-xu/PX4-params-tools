@@ -11,7 +11,7 @@ from px4_param_tool.ui.main_window import MainWindow
 from px4_param_tool.ui.qt_compat import load_qt_binding
 
 ROOT = Path(__file__).resolve().parents[2]
-SAMPLE = ROOT / "my_doc" / "1.params"
+SAMPLE = ROOT / "px4_param_tool" / "tests" / "fixtures" / "px4_sample.params"
 _BINDING = load_qt_binding()
 _APP = _BINDING.QApplication.instance() or _BINDING.QApplication(sys.argv)
 _WINDOWS: list[MainWindow] = []

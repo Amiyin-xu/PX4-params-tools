@@ -9,6 +9,12 @@ from px4_param_tool.mavlink.document_adapter import format_mavlink_param_value
 
 ProgressCallback = Callable[[int, int, str], None]
 
+_GCS_SYSTEM_ID = 255
+_GCS_COMPONENT_ID = 190
+_GCS_HEARTBEAT_INTERVAL = 1.0
+_PARAM_REQUEST_RETRY_INTERVAL = 3.0
+_PARAM_REQUEST_MAX_ATTEMPTS = 3
+
 
 class MavlinkReadError(RuntimeError):
     pass
@@ -36,11 +42,19 @@ def read_all_params(config: MavlinkConnectionConfig, progress: ProgressCallback 
     _emit(progress, 0, 0, "正在连接飞控...")
     try:
         try:
-            master = mavutil.mavlink_connection(config.endpoint, baud=config.baud, autoreconnect=False)
-            heartbeat = master.wait_heartbeat(timeout=config.heartbeat_timeout)
+            master = mavutil.mavlink_connection(
+                config.endpoint,
+                baud=config.baud,
+                autoreconnect=False,
+                source_system=_GCS_SYSTEM_ID,
+                source_component=getattr(mavutil.mavlink, "MAV_COMP_ID_MISSIONPLANNER", _GCS_COMPONENT_ID),
+            )
+            heartbeat = _wait_for_autopilot_heartbeat(master, mavutil.mavlink, config.heartbeat_timeout)
         except ModuleNotFoundError as exc:
             if exc.name == "serial":
                 raise MavlinkReadError("缺少 pyserial，串口连接请先运行：python -m pip install pyserial") from exc
+            raise
+        except MavlinkReadError:
             raise
         except Exception as exc:
             message = str(exc)
@@ -55,22 +69,46 @@ def read_all_params(config: MavlinkConnectionConfig, progress: ProgressCallback 
         if not target_component:
             target_component = master.target_component or 1
 
-        _emit(progress, 0, 0, f"已收到心跳，系统 {target_system}，开始请求参数...")
-        master.mav.param_request_list_send(target_system, target_component)
+        _emit(progress, 0, 0, f"已收到飞控心跳，系统 {target_system}，组件 {target_component}，开始请求参数...")
 
         params: dict[str, RawParam] = {}
         expected_count = 0
         last_message_time = time.monotonic()
         deadline = last_message_time + config.param_timeout
+        next_heartbeat_time = last_message_time + _GCS_HEARTBEAT_INTERVAL
+        next_request_time = last_message_time
+        request_attempts = 0
+        request_component = getattr(mavutil.mavlink, "MAV_COMP_ID_ALL", 0)
 
         while True:
             now = time.monotonic()
             if expected_count and len(params) >= expected_count:
                 break
-            if now > deadline and not params:
-                raise MavlinkReadError("等待参数超时：没有收到 PARAM_VALUE。")
             if params and now - last_message_time > config.idle_timeout:
                 break
+
+            if now >= next_heartbeat_time:
+                _send_gcs_heartbeat(master, mavutil.mavlink)
+                next_heartbeat_time = now + _GCS_HEARTBEAT_INTERVAL
+
+            if not params and now >= next_request_time:
+                if request_attempts >= _PARAM_REQUEST_MAX_ATTEMPTS:
+                    raise MavlinkReadError(
+                        f"等待参数超时：发送 {_PARAM_REQUEST_MAX_ATTEMPTS} 次 PARAM_REQUEST_LIST 后仍未收到 PARAM_VALUE。"
+                    )
+                request_attempts += 1
+                _send_gcs_heartbeat(master, mavutil.mavlink)
+                master.mav.param_request_list_send(target_system, request_component)
+                _emit(
+                    progress,
+                    0,
+                    0,
+                    f"正在请求参数列表（第 {request_attempts} / {_PARAM_REQUEST_MAX_ATTEMPTS} 次）...",
+                )
+                next_request_time = now + _PARAM_REQUEST_RETRY_INTERVAL
+
+            if now > deadline and not params:
+                raise MavlinkReadError("等待参数超时：没有收到 PARAM_VALUE。")
 
             msg = master.recv_match(type="PARAM_VALUE", blocking=True, timeout=0.5)
             if msg is None:
@@ -114,6 +152,42 @@ def _close_mavlink_connection(master: object | None) -> None:
         close()
     except Exception:
         pass
+
+
+def _wait_for_autopilot_heartbeat(master: object, mavlink: object, timeout: float) -> object:
+    """Announce this client as a GCS and wait for a flight-controller heartbeat."""
+    deadline = time.monotonic() + timeout
+    next_heartbeat_time = 0.0
+    autopilot_invalid = int(getattr(mavlink, "MAV_AUTOPILOT_INVALID", 8))
+    autopilot_component = int(getattr(mavlink, "MAV_COMP_ID_AUTOPILOT1", 1))
+
+    while time.monotonic() < deadline:
+        now = time.monotonic()
+        if now >= next_heartbeat_time:
+            _send_gcs_heartbeat(master, mavlink)
+            next_heartbeat_time = now + _GCS_HEARTBEAT_INTERVAL
+
+        msg = master.recv_match(type="HEARTBEAT", blocking=True, timeout=0.5)
+        if msg is None:
+            continue
+
+        component_id = int(getattr(msg, "get_srcComponent", lambda: 0)() or 0)
+        autopilot = getattr(msg, "autopilot", None)
+        if component_id == autopilot_component or (autopilot is not None and int(autopilot) != autopilot_invalid):
+            return msg
+
+    raise MavlinkReadError("连接失败或未收到飞控心跳。已主动发送地面站心跳，但没有发现飞控组件。")
+
+
+def _send_gcs_heartbeat(master: object, mavlink: object) -> None:
+    """Send the GCS heartbeat used by PX4 USB CDC MAVLink detection."""
+    master.mav.heartbeat_send(
+        int(getattr(mavlink, "MAV_TYPE_GCS", 6)),
+        int(getattr(mavlink, "MAV_AUTOPILOT_INVALID", 8)),
+        0,
+        0,
+        int(getattr(mavlink, "MAV_STATE_ACTIVE", 4)),
+    )
 
 
 def _ensure_serial_dependency(endpoint: str) -> None:

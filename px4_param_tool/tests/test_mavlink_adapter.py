@@ -1,6 +1,10 @@
 ﻿from __future__ import annotations
 
 import struct
+import sys
+from types import ModuleType
+
+import pytest
 
 from px4_param_tool.core.param_model import RawParam
 from px4_param_tool.mavlink.document_adapter import format_mavlink_param_value, mavlink_params_to_document
@@ -128,3 +132,138 @@ def test_write_one_sends_param_set_and_accepts_confirmed_value() -> None:
     assert result.confirmed_value == "2"
     assert master.mav.sent is not None
     assert master.mav.sent[2] == b"COM_RC_IN_MODE"
+
+
+def test_wait_for_autopilot_heartbeat_announces_gcs_and_ignores_other_components() -> None:
+    from px4_param_tool.mavlink.param_reader import _wait_for_autopilot_heartbeat
+
+    class Constants:
+        MAV_TYPE_GCS = 6
+        MAV_AUTOPILOT_INVALID = 8
+        MAV_COMP_ID_AUTOPILOT1 = 1
+        MAV_STATE_ACTIVE = 4
+
+    class Heartbeat:
+        def __init__(self, component_id: int, autopilot: int) -> None:
+            self._component_id = component_id
+            self.autopilot = autopilot
+
+        def get_srcComponent(self) -> int:
+            return self._component_id
+
+    class FakeMav:
+        def __init__(self) -> None:
+            self.heartbeats: list[tuple[object, ...]] = []
+
+        def heartbeat_send(self, *args: object) -> None:
+            self.heartbeats.append(args)
+
+    class FakeMaster:
+        def __init__(self) -> None:
+            self.mav = FakeMav()
+            self.messages = [Heartbeat(191, 8), Heartbeat(1, 12)]
+
+        def recv_match(self, *args: object, **kwargs: object) -> object | None:
+            return self.messages.pop(0) if self.messages else None
+
+    master = FakeMaster()
+
+    heartbeat = _wait_for_autopilot_heartbeat(master, Constants, 0.2)
+
+    assert heartbeat.get_srcComponent() == 1
+    assert master.mav.heartbeats
+    assert master.mav.heartbeats[0][0] == Constants.MAV_TYPE_GCS
+    assert master.mav.heartbeats[0][1] == Constants.MAV_AUTOPILOT_INVALID
+
+
+def test_read_all_params_uses_gcs_identity_and_broadcast_component(monkeypatch: pytest.MonkeyPatch) -> None:
+    from px4_param_tool.mavlink.param_reader import MavlinkConnectionConfig, read_all_params
+
+    class Constants:
+        MAV_TYPE_GCS = 6
+        MAV_AUTOPILOT_INVALID = 8
+        MAV_COMP_ID_AUTOPILOT1 = 1
+        MAV_COMP_ID_MISSIONPLANNER = 190
+        MAV_COMP_ID_ALL = 0
+        MAV_STATE_ACTIVE = 4
+
+    class Heartbeat:
+        autopilot = 12
+
+        @staticmethod
+        def get_srcSystem() -> int:
+            return 1
+
+        @staticmethod
+        def get_srcComponent() -> int:
+            return 1
+
+    class ParamValue:
+        param_id = "TEST_PARAM"
+        param_type = 9
+        param_value = 1.25
+        param_count = 1
+
+        @staticmethod
+        def get_srcComponent() -> int:
+            return 1
+
+    class FakeMav:
+        def __init__(self) -> None:
+            self.heartbeats: list[tuple[object, ...]] = []
+            self.param_requests: list[tuple[int, int]] = []
+
+        def heartbeat_send(self, *args: object) -> None:
+            self.heartbeats.append(args)
+
+        def param_request_list_send(self, target_system: int, target_component: int) -> None:
+            self.param_requests.append((target_system, target_component))
+
+    class FakeMaster:
+        def __init__(self) -> None:
+            self.mav = FakeMav()
+            self.target_system = 0
+            self.target_component = 0
+            self.closed = False
+            self._heartbeat_sent = False
+            self._param_sent = False
+
+        def recv_match(self, *, type: str, **kwargs: object) -> object | None:
+            if type == "HEARTBEAT" and not self._heartbeat_sent:
+                self._heartbeat_sent = True
+                return Heartbeat()
+            if type == "PARAM_VALUE" and len(self.mav.param_requests) >= 2 and not self._param_sent:
+                self._param_sent = True
+                return ParamValue()
+            return None
+
+        def close(self) -> None:
+            self.closed = True
+
+    master = FakeMaster()
+    connection_args: dict[str, object] = {}
+
+    def mavlink_connection(device: str, **kwargs: object) -> FakeMaster:
+        connection_args.update(device=device, **kwargs)
+        return master
+
+    fake_mavutil = ModuleType("pymavlink.mavutil")
+    fake_mavutil.mavlink = Constants
+    fake_mavutil.mavlink_connection = mavlink_connection
+    fake_package = ModuleType("pymavlink")
+    fake_package.mavutil = fake_mavutil
+    monkeypatch.setitem(sys.modules, "pymavlink", fake_package)
+    monkeypatch.setattr("px4_param_tool.mavlink.param_reader._PARAM_REQUEST_RETRY_INTERVAL", 0.0)
+
+    params = read_all_params(MavlinkConnectionConfig("udpin:127.0.0.1:14550"))
+
+    assert params[0].name == "TEST_PARAM"
+    assert params[0].value == "1.25"
+    assert connection_args["source_system"] == 255
+    assert connection_args["source_component"] == Constants.MAV_COMP_ID_MISSIONPLANNER
+    assert master.mav.param_requests == [
+        (1, Constants.MAV_COMP_ID_ALL),
+        (1, Constants.MAV_COMP_ID_ALL),
+    ]
+    assert len(master.mav.heartbeats) >= 2
+    assert master.closed

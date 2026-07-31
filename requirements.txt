@@ -1,4 +1,1 @@
-PyQt5
-pymavlink
-pyserial
-pytest
+-r requirements-dev.txt

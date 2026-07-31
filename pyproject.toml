@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "px4-param-tool"
+version = "0.1.0"
+description = "Python SDK and desktop tool for reading and writing PX4 parameters over MAVLink"
+readme = { file = "px4_param_tool/README.md", content-type = "text/markdown" }
+requires-python = ">=3.11,<4"
+dependencies = [
+    "pymavlink==2.4.49",
+    "pyserial==3.5",
+]
+
+[project.optional-dependencies]
+gui = [
+    "PyQt5==5.15.10",
+]
+dev = [
+    "build>=1.2,<2",
+    "pyinstaller>=6,<7",
+    "pytest==7.4.4",
+]
+
+[project.scripts]
+px4-param-tool = "px4_param_tool.app.main:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["px4_param_tool*"]
+exclude = ["px4_param_tool.tests*"]
+
+[tool.setuptools.package-data]
+px4_param_tool = ["profiles/*.json"]
